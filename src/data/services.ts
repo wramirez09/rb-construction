@@ -175,6 +175,14 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Bathroom & kitchen remodeling · Greater Chicagoland",
     title: "Bathroom & kitchen remodeling, planned and built start to finish.",
     lead: "From a few updates to a full remodel, one crew plans and builds your bathroom or kitchen start to finish. Serving Streamwood and the greater Chicagoland area.",
+    // Photo: https://unsplash.com/photos/fio8T7t4AY8 (Unsplash License)
+    heroImage: {
+      src: "/images/services/remodel-hero.jpg",
+      alt: "Kitchen with charcoal cabinets, a white range hood and a walnut island",
+      width: 1800,
+      height: 1200,
+      objectPosition: "50% 50%",
+    },
     handles: {
       title: "Every bathroom and kitchen project, from a few updates to a full remodel.",
       intro:
@@ -267,6 +275,14 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Carpentry · Greater Chicagoland",
     title: "Carpentry and trim work, measured and fitted right.",
     lead: "From a sticking door to new trim and framing, our crew measures carefully and fits every piece right. Serving Streamwood and the greater Chicagoland area.",
+    // Photo: https://unsplash.com/photos/GfYA6q5ESLI (Unsplash License)
+    heroImage: {
+      src: "/images/services/carpentry-hero.jpg",
+      alt: "Carpenter marking a cut line on a board with a pencil",
+      width: 1800,
+      height: 1200,
+      objectPosition: "70% 30%",
+    },
     handles: {
       title: "Every carpentry job, from a small repair to new framing.",
       intro:
@@ -359,6 +375,14 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Electrical · Greater Chicagoland",
     title: "Fixtures, outlets and electrical repairs, handled by one team.",
     lead: "From an outlet that quit to new light fixtures, we handle everyday electrical repairs around the property. Serving Streamwood and the greater Chicagoland area.",
+    // Photo: https://unsplash.com/photos/U3GiK1u5j24 (Unsplash License)
+    heroImage: {
+      src: "/images/services/electrical-hero.jpg",
+      alt: "Electrician's gloved hand holding a cable with stripped wires",
+      width: 1800,
+      height: 1200,
+      objectPosition: "50% 45%",
+    },
     handles: {
       title: "Everyday electrical work, from a single outlet to new fixtures.",
       intro:
@@ -451,6 +475,14 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Flooring · Greater Chicagoland",
     title: "Flooring installation & repair, with clean edges and transitions.",
     lead: "From a damaged plank to new floors throughout, our crew installs and repairs hardwood, laminate, vinyl and tile. Serving Streamwood and the greater Chicagoland area.",
+    // Photo: https://unsplash.com/photos/otPR5svgvHw (Unsplash License)
+    heroImage: {
+      src: "/images/services/flooring-hero.jpg",
+      alt: "Empty room with newly installed hardwood floors",
+      width: 1800,
+      height: 1200,
+      objectPosition: "50% 60%",
+    },
     handles: {
       title: "Every flooring job, from a single repair to a whole floor.",
       intro:
@@ -543,6 +575,14 @@ export const servicePages: ServicePage[] = [
     eyebrow: "HVAC · Greater Chicagoland",
     title: "HVAC servicing & repairs, plus seasonal checks before the weather turns.",
     lead: "From a furnace that won't keep up to routine seasonal checks, we service and repair heating and cooling. Serving Streamwood and the greater Chicagoland area.",
+    // Photo: https://unsplash.com/photos/gSvCiyLnCeU (Unsplash License)
+    heroImage: {
+      src: "/images/services/hvac-hero.jpg",
+      alt: "Central air conditioner outside a home in the rain",
+      width: 1800,
+      height: 1412,
+      objectPosition: "90% 80%",
+    },
     handles: {
       title: "Every heating and cooling job, from a seasonal check to a repair.",
       intro:
@@ -635,6 +675,14 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Painting · Greater Chicagoland",
     title: "Interior & exterior painting, with the prep done properly.",
     lead: "From one room to a whole building inside and out, our crew preps, primes and paints for a clean finish. Serving Streamwood and the greater Chicagoland area.",
+    // Photo: https://unsplash.com/photos/Cl-OpYWFFm0 (Unsplash License)
+    heroImage: {
+      src: "/images/services/painting-hero.jpg",
+      alt: "Paint roller rolling blue paint over a white wall",
+      width: 1800,
+      height: 1257,
+      objectPosition: "40% 50%",
+    },
     handles: {
       title: "Every painting job, from a single room to the whole exterior.",
       intro:
@@ -726,6 +774,14 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Power washing · Greater Chicagoland",
     title: "Power washing for siding, decks and driveways, cleaned back to bright.",
     lead: "From a stained walkway to a whole house of siding, our crew power washes outdoor surfaces back to bright. Serving Streamwood and the greater Chicagoland area.",
+    // Photo: https://unsplash.com/photos/wPBLuCOLNDg (Unsplash License)
+    heroImage: {
+      src: "/images/services/power-washing-hero.jpg",
+      alt: "Gloved hand spraying water from a power washer wand",
+      width: 1800,
+      height: 1200,
+      objectPosition: "20% 45%",
+    },
     handles: {
       title: "Every power washing job, from a walkway to the whole property.",
       intro:
@@ -817,6 +873,14 @@ export const servicePages: ServicePage[] = [
     eyebrow: "Tiling · Greater Chicagoland",
     title: "Tile installation & repair, laid out and finished clean.",
     lead: "From a kitchen backsplash to a full shower, our crew lays out, sets and grouts tile for a clean, even finish. Serving Streamwood and the greater Chicagoland area.",
+    // Photo: https://unsplash.com/photos/ds3h6pJye7Q (Unsplash License)
+    heroImage: {
+      src: "/images/services/tiling-hero.jpg",
+      alt: "Kitchen with a black subway tile backsplash",
+      width: 1800,
+      height: 1438,
+      objectPosition: "65% 45%",
+    },
     handles: {
       title: "Every tile job, from a backsplash to a full bathroom.",
       intro:
