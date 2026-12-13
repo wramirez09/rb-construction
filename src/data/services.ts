@@ -72,7 +72,7 @@ const finishStep = (body: string) => ({ title: "We finish on schedule", body });
 export const servicePages: ServicePage[] = [
   {
     slug: "drywall",
-    metaTitle: "Drywall repair & installation",
+    metaTitle: "Drywall repair & installation in Streamwood & Chicagoland",
     eyebrow: "Drywall · Greater Chicagoland",
     title: "Drywall repair & installation, finished paint-ready.",
     lead: "From a doorknob hole to a finished basement, our crew hangs, tapes and finishes drywall that's ready for paint. Serving Streamwood and the greater Chicagoland area.",

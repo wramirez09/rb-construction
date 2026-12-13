@@ -9,7 +9,7 @@ import { FaqSection } from "@/components/Sections/FaqSection";
 import { ReviewsSection } from "@/components/Sections/ReviewsSection";
 import { homeFaq } from "@/data/home";
 import { googleReviews } from "@/data/reviews";
-import { business, siteDescription } from "@/data/site";
+import { business, siteDescription, siteUrl } from "@/data/site";
 
 const title = `${business.name} | Construction & maintenance in Chicagoland`;
 
@@ -23,6 +23,9 @@ const businessJsonLd = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
   name: business.name,
+  url: `${siteUrl}/`,
+  // The client's own logo (dark mark on transparent), which reads on white.
+  logo: `${siteUrl}/images/header/stop-logo.png`,
   address: {
     "@type": "PostalAddress",
     streetAddress: business.address.street,

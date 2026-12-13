@@ -31,6 +31,28 @@ export const business = {
   hours: [] as string[],
 };
 
+/**
+ * The site's public address, used for absolute URLs in the sitemap,
+ * robots.txt, structured data and share images. Change this one line when the
+ * custom domain is connected.
+ */
+export const siteUrl = "https://rb-construction-main.pages.dev";
+
+/** Open Graph fields every page shares; pages with their own image spread these in. */
+export const baseOpenGraph = {
+  type: "website",
+  siteName: business.name,
+  locale: "en_US",
+} as const;
+
+/** Share image for pages without a photo of their own. */
+export const defaultShareImage = {
+  url: `${siteUrl}/images/home/workshop-hero.jpg`,
+  width: 2400,
+  height: 1600,
+  alt: "Sander resting on fresh-cut lumber in a workshop",
+};
+
 /** Default meta description (the home hero lead). */
 export const siteDescription =
   "Construction, repairs and ongoing maintenance for homes, rental properties and businesses. Nine trades, one team, and a free estimate before any work begins.";
