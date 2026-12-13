@@ -3,8 +3,7 @@ import Contact from "@/components/Contact";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title:
-    "RG Maintanence and Construction",
+  title: "Contact",
 };
 
 const ContactPage = () => {

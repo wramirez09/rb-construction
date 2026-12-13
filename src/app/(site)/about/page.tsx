@@ -4,7 +4,7 @@ import Team from "@/components/Team";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Us | RG Maintanence and Construction",
+  title: "About Us",
 };
 
 const AboutPage = () => {
