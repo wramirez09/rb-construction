@@ -1,53 +1,233 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
-  max-width: 100vw;
-  overflow-x: hidden;
+/* -------------------------------------------------------------------------- */
+/* 1 Stop site styles. Values come from the design files; colors, type and    */
+/* spacing tokens live in tailwind.config.ts.                                  */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.accent");
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: theme("colors.faint");
+    opacity: 1;
+  }
+
+  select option {
+    background: theme("colors.band");
+    color: theme("colors.ink");
+  }
 }
 
-body {
-  font-family: "Inter", sans-serif;
+@layer components {
+  .container-site {
+    @apply mx-auto max-w-site px-gutter;
+  }
+
+  .eyebrow {
+    @apply m-0 text-eyebrow font-semibold uppercase text-accent;
+  }
+
+  .heading-1 {
+    @apply m-0 font-display text-h1 font-bold text-ink text-balance;
+  }
+
+  .heading-2 {
+    @apply m-0 font-display text-h2 font-bold text-ink text-balance;
+  }
+
+  .icon-tile {
+    @apply flex flex-none items-center justify-center border border-brand/40 bg-brand/[0.12];
+  }
+
+  /* Buttons: size, radius and padding are set per instance. */
+  .btn-red {
+    background-color: theme("colors.brand.DEFAULT");
+    color: #ffffff;
+    transition: background-color 150ms ease;
+  }
+  .btn-red:hover {
+    background-color: theme("colors.brand.hover");
+    color: #ffffff;
+  }
+
+  .btn-ghost {
+    border: 1px solid rgb(255 255 255 / 0.16);
+    color: theme("colors.ink");
+  }
+  .btn-ghost:hover {
+    background-color: rgb(255 255 255 / 0.06);
+    border-color: rgb(255 255 255 / 0.32);
+    color: #ffffff;
+  }
+
+  .btn-white {
+    background-color: #ffffff;
+    color: theme("colors.ground");
+  }
+  .btn-white:hover {
+    background-color: #ecedef;
+    color: theme("colors.ground");
+  }
+
+  .btn-onred {
+    border: 1px solid rgb(255 255 255 / 0.6);
+    color: #ffffff;
+  }
+  .btn-onred:hover {
+    background-color: rgb(255 255 255 / 0.12);
+    color: #ffffff;
+  }
+
+  /* The accent focus ring is hard to see on the red CTA band; use white there. */
+  .cta-band :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  /* Home hero: two-layer scrim over the workshop photo. */
+  .hero-scrim {
+    background:
+      linear-gradient(0deg, rgb(14 16 19 / 0.92) 0%, rgb(14 16 19 / 0) 34%),
+      linear-gradient(
+        90deg,
+        #0e1013 0%,
+        #0e1013 36%,
+        rgb(14 16 19 / 0.8) 50%,
+        rgb(14 16 19 / 0.2) 80%,
+        rgb(14 16 19 / 0.35) 100%
+      );
+  }
+
+  /* Estimate form controls */
+  .field {
+    /* Dark native rendering for text fields only (browser autofill colors,
+       the select popup); checkboxes and radios keep the design's look. */
+    color-scheme: dark;
+    display: block;
+    width: 100%;
+    background-color: theme("colors.ground");
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 12px;
+    color: theme("colors.ink");
+    font: inherit;
+    font-size: 16px;
+  }
+  .field:focus {
+    outline: none;
+    border-color: theme("colors.accent");
+    box-shadow: 0 0 0 3px rgb(242 107 99 / 0.22);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 999px;
+    font-size: 15px;
+    color: theme("colors.ink");
+    cursor: pointer;
+  }
+
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 14px;
+    cursor: pointer;
+  }
+
+  .chip:hover,
+  .opt:hover {
+    border-color: rgb(255 255 255 / 0.32);
+  }
+
+  .chip:has(input:checked),
+  .opt:has(input:checked) {
+    border-color: theme("colors.brand.DEFAULT");
+    background-color: rgb(210 27 27 / 0.14);
+  }
+
+  .drop {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 50px;
+    padding: 0 16px;
+    background-color: theme("colors.ground");
+    border: 1px dashed rgb(255 255 255 / 0.22);
+    border-radius: 12px;
+    color: theme("colors.muted");
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .drop:hover {
+    border-color: rgb(255 255 255 / 0.4);
+    color: theme("colors.ink");
+  }
+  input:focus-visible + .drop {
+    outline: 2px solid theme("colors.accent");
+    outline-offset: 3px;
+  }
+
+  /* Breakpoints from the design */
+  .mnav {
+    display: none;
+  }
+  @media (max-width: 1080px) {
+    .dnav {
+      display: none !important;
+    }
+    .mnav {
+      display: block !important;
+    }
+  }
+  @media (max-width: 760px) {
+    .hero-img {
+      position: relative !important;
+      width: 100% !important;
+      height: 260px !important;
+    }
+    .hero-scrim {
+      display: none !important;
+    }
+  }
+  @media (max-width: 640px) {
+    .hide-sm {
+      display: none !important;
+    }
+  }
 }
 
-.sticky-menu .navbar-logo {
-  @apply py-2;
-}
-
-.sticky-menu #navbarToggler span {
-  @apply bg-dark dark:bg-white;
-}
-
-.sticky-menu #navbarCollapse li > a {
-  @apply text-dark hover:text-primary hover:opacity-100 dark:text-white;
-}
-#navbarCollapse li .ud-menu-scroll.active {
-  @apply opacity-70;
-}
-.sticky-menu #navbarCollapse li .ud-menu-scroll.active {
-  @apply text-primary opacity-100 dark:text-white;
-}
-.sticky-menu .loginBtn {
-  @apply text-dark hover:text-primary hover:opacity-100 dark:text-white;
-}
-
-.sticky-menu .signUpBtn {
-  @apply bg-primary hover:bg-dark text-white hover:text-white;
-}
-
-.navbarTogglerActive > span:nth-child(1) {
-  @apply top-[7px] rotate-45 transform;
-}
-.navbarTogglerActive > span:nth-child(2) {
-  @apply opacity-0;
-}
-.navbarTogglerActive > span:nth-child(3) {
-  @apply top-[-8px] rotate-[135deg];
-}
+/* -------------------------------------------------------------------------- */
+/* Legacy template styles, still used by the template routes (blogs, pricing, */
+/* auth). Remove together with those routes.                                   */
+/* -------------------------------------------------------------------------- */
 
 .blog-details,
 .blog-details p {
@@ -96,11 +276,6 @@ body {
   --tw-text-opacity: 1;
   color: rgb(210 27 27) !important;
 }
-
-/* :is(.dark .group:hover .dark\:group-hover\:text-primary) {
-  --tw-text-opacity: 1;
-  color: #000 !important;
-} */
 
 .bg-secondary {
   --tw-bg-opacity: 1;
