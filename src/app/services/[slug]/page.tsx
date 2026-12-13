@@ -9,7 +9,7 @@ import { ProcessSection } from "@/components/Service/ProcessSection";
 import { RecentWorkSection } from "@/components/Service/RecentWorkSection";
 import { ServiceHero } from "@/components/Service/ServiceHero";
 import { googleReviews } from "@/data/reviews";
-import { getServicePage, servicePages } from "@/data/services";
+import { estimateHref, getServicePage, servicePages } from "@/data/services";
 
 type Props = { params: { slug: string } };
 
@@ -42,7 +42,11 @@ export default function ServicePageRoute({ params }: Props) {
       <ReviewsSection data={googleReviews} />
       <FaqSection eyebrow={service.faq.eyebrow} items={service.faq.items} />
       <MoreServicesSection current={service.slug} />
-      <CtaBand title={service.cta.title} body={service.cta.body} />
+      <CtaBand
+        title={service.cta.title}
+        body={service.cta.body}
+        estimateHref={estimateHref(service.slug)}
+      />
     </main>
   );
 }

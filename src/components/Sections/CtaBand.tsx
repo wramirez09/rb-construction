@@ -5,10 +5,12 @@ import { business } from "@/data/site";
 type CtaBandProps = {
   title: string;
   body: string;
+  /** Where "Request an estimate" goes; service pages pre-select their trade. */
+  estimateHref?: string;
 };
 
 /** Red call-to-action band above the footer. */
-export function CtaBand({ title, body }: CtaBandProps) {
+export function CtaBand({ title, body, estimateHref = "/estimate" }: CtaBandProps) {
   return (
     <section aria-labelledby="cta-h" className="cta-band bg-brand">
       <div className="container-site flex flex-wrap items-center justify-between gap-x-16 gap-y-8 py-[clamp(64px,7vw,96px)]">
@@ -20,7 +22,7 @@ export function CtaBand({ title, body }: CtaBandProps) {
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
-            href="/estimate"
+            href={estimateHref}
             className="btn-white inline-flex h-[54px] items-center gap-2.5 rounded-[10px] px-[26px] text-base font-semibold no-underline"
           >
             Request an estimate

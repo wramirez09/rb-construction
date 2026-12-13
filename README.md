@@ -8,7 +8,7 @@ Next.js 14 (App Router) + Tailwind CSS, deployed to Cloudflare Pages with
 | Route | What it is |
 |---|---|
 | `/` | Landing page |
-| `/services/<slug>` | Service pages from a shared template; `drywall` so far. Trades without a page link to `/estimate?service=<slug>`. |
+| `/services/<slug>` | One page per trade, from a shared template: `drywall`, `remodel`, `carpentry`, `electrical`, `flooring`, `hvac`, `painting`, `power-washing`, `tiling` |
 | `/estimate` | Free estimate form (`?service=<slug>` pre-selects a trade) |
 | `POST /api/estimate` | Validates the form and emails it through Resend (edge runtime) |
 

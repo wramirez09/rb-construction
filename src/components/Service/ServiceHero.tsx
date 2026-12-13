@@ -2,11 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/UI/Breadcrumbs";
 import { Icon } from "@/components/UI/Icon";
-import type { ServicePage } from "@/data/services";
+import { defaultServiceHeroImage, estimateHref, type ServicePage } from "@/data/services";
 import { business, getTrade, serviceHighlights } from "@/data/site";
 
 export function ServiceHero({ service }: { service: ServicePage }) {
-  const { heroImage } = service;
+  const heroImage = service.heroImage ?? defaultServiceHeroImage;
 
   return (
     <section aria-labelledby="hero-h" className="border-b border-white/[0.08]">
@@ -29,7 +29,7 @@ export function ServiceHero({ service }: { service: ServicePage }) {
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/estimate"
+                href={estimateHref(service.slug)}
                 className="btn-red inline-flex h-[54px] items-center gap-2.5 rounded-[10px] px-6 text-base font-semibold no-underline"
               >
                 Get a free estimate
