@@ -82,9 +82,11 @@ const Footer = () => {
               </a>
               <a
                 href={`mailto:${email}`}
-                className="text-muted no-underline [overflow-wrap:anywhere] hover:text-white"
+                className="text-[14px] text-muted no-underline hover:text-white"
               >
-                {email}
+                {/* Break only after the @ if the column is too narrow for one line. */}
+                {email.split("@")[0]}@<wbr />
+                {email.split("@")[1]}
               </a>
             </address>
           </div>

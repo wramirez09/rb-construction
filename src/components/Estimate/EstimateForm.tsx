@@ -58,7 +58,7 @@ function RequiredMark() {
 
 function PhoneLink() {
   return (
-    <a href={business.phone.href} className="font-semibold text-ink underline">
+    <a href={business.phone.href} className="whitespace-nowrap font-semibold text-ink underline">
       {business.phone.display}
     </a>
   );

@@ -19,7 +19,7 @@ export default function NotFound() {
             </h1>
             <p className="m-0 text-lead text-muted">
               The link may be out of date. Start from the home page or call us at{" "}
-              <a href={business.phone.href} className="font-semibold text-ink underline">
+              <a href={business.phone.href} className="whitespace-nowrap font-semibold text-ink underline">
                 {business.phone.display}
               </a>
               .

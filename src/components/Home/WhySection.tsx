@@ -8,7 +8,7 @@ export function WhySection() {
         <h2 id="why-h" className="eyebrow">
           Why 1 Stop
         </h2>
-        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(240px,100%),1fr))] gap-x-10 gap-y-8 p-0">
+        <ul className="m-0 grid list-none grid-cols-1 gap-x-10 sm:grid-cols-2 xl:grid-cols-4 gap-y-8 p-0">
           {whyItems.map((item) => (
             <li key={item.title} className="flex flex-col gap-3.5">
               <span className="icon-tile h-11 w-11 rounded-[11px]">

@@ -33,7 +33,7 @@ export default function EstimatePage() {
             </h1>
             <p className="m-0 max-w-[620px] text-lead text-muted">
               {"Share a few details and we'll follow up to schedule your free, no-obligation estimate. Prefer to talk? Call "}
-              <a href={business.phone.href} className="font-semibold text-ink underline">
+              <a href={business.phone.href} className="whitespace-nowrap font-semibold text-ink underline">
                 {business.phone.display}
               </a>
               .

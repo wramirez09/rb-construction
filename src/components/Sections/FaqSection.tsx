@@ -19,7 +19,7 @@ export function FaqSection({ eyebrow, items }: FaqSectionProps) {
           </h2>
           <p className="m-0 text-body text-muted">
             {"Don't see yours? Call "}
-            <a href={business.phone.href} className="font-semibold text-ink underline">
+            <a href={business.phone.href} className="whitespace-nowrap font-semibold text-ink underline">
               {business.phone.display}
             </a>
             {" and we'll walk you through it."}

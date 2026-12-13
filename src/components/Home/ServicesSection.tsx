@@ -14,7 +14,7 @@ export function ServicesSection() {
           titleId="services-h"
           aside="From a single repair to a full remodel, our crew covers it, so you're not juggling contractors."
         />
-        <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-px overflow-hidden rounded-[18px] border border-white/[0.08] bg-white/[0.08] p-0">
+        <ul className="m-0 grid list-none grid-cols-1 gap-px md:grid-cols-2 md:[&>li:last-child:nth-child(odd)]:col-span-2 xl:grid-cols-3 xl:[&>li:last-child:nth-child(odd)]:col-span-1 overflow-hidden rounded-[18px] border border-white/[0.08] bg-white/[0.08] p-0">
           {trades.map((trade) => (
             <li key={trade.slug} className="flex">
               <Link

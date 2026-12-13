@@ -50,10 +50,14 @@ export function HomeHero() {
         </div>
         <div className="flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-white/[0.12] pt-6">
           <span className="text-eyebrow font-semibold uppercase text-faint">Our trades</span>
-          <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-[15px] font-medium leading-[1.4]">
+          <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-0 p-0 text-[15px] font-medium leading-[1.4] md:gap-y-2">
             {trades.map((trade) => (
               <li key={trade.slug}>
-                <Link href={tradeHref(trade.slug)} className="text-trade no-underline hover:text-white">
+                {/* 44px tall tap targets on phones; compact text links from 720px up. */}
+                <Link
+                  href={tradeHref(trade.slug)}
+                  className="inline-flex min-h-[44px] items-center text-trade no-underline hover:text-white md:min-h-0"
+                >
                   {trade.name}
                 </Link>
               </li>
