@@ -1,40 +1,63 @@
-import About from "@/components/About";
+import type { Metadata } from "next";
+import { AboutSection } from "@/components/Home/AboutSection";
+import { HomeHero } from "@/components/Home/HomeHero";
+import { PlansSection } from "@/components/Home/PlansSection";
+import { ServicesSection } from "@/components/Home/ServicesSection";
+import { WhySection } from "@/components/Home/WhySection";
+import { CtaBand } from "@/components/Sections/CtaBand";
+import { FaqSection } from "@/components/Sections/FaqSection";
+import { ReviewsSection } from "@/components/Sections/ReviewsSection";
+import { homeFaq } from "@/data/home";
+import { googleReviews } from "@/data/reviews";
+import { business, siteDescription } from "@/data/site";
 
-import CallToAction from "@/components/CallToAction";
-
-import ScrollUp from "@/components/Common/ScrollUp";
-import Contact from "@/components/Contact";
-import Faq from "@/components/Faq";
-import Features from "@/components/Features";
-import Hero from "@/components/Hero";
-import Pricing from "@/components/Pricing";
-
-import Testimonials from "@/components/Testimonials";
-import { getAllPosts } from "@/utils/markdown";
-import { Metadata } from "next";
+const title = `${business.name} | Construction & maintenance in Chicagoland`;
 
 export const metadata: Metadata = {
-	title: "1 Stop Property Maintanence LLC",
-	description: "Servicing the greater Chicago land area | 60084",
+  title: { absolute: title },
+  description: siteDescription,
 };
 
-export default function Home() {
-	// const posts = getAllPosts(["title", "date", "excerpt", "coverImage", "slug"]);
+// Known facts only: no hours or ratings until the owner confirms them.
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: business.name,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: business.address.street,
+    addressLocality: business.address.city,
+    addressRegion: business.address.region,
+    postalCode: business.address.postalCode,
+    addressCountry: business.address.country,
+  },
+  telephone: business.phone.international,
+  email: business.email,
+  areaServed: "Greater Chicagoland area",
+};
 
-	return (
-		<main>
-			<ScrollUp />
-			<Hero />
-			<Features />
-			<About />
-			<CallToAction />
-			<Pricing />
-			<Testimonials />
-			<Faq />
-			{/* <Team /> */}
-			{/* <HomeBlogSection posts={posts} /> */}
-			<Contact />
-			{/* <Clients /> */}
-		</main>
-	);
+export default function HomePage() {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <main className="flex flex-col leading-[normal]">
+        <HomeHero />
+        <WhySection />
+        <ServicesSection />
+        <PlansSection />
+        <AboutSection />
+        <ReviewsSection data={googleReviews} />
+        <FaqSection eyebrow="FAQ" items={homeFaq} />
+        <CtaBand
+          title="Tell us what needs doing."
+          body="Get a free estimate and a plan built around your property. No obligation, no surprises."
+        />
+      </main>
+    </>
+  );
 }
