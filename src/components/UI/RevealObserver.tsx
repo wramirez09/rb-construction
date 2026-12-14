@@ -22,18 +22,25 @@ export function RevealObserver() {
       targets.forEach((el) => el.classList.add("is-in"));
       return;
     }
+    // A clip reveal starts fully clipped, and IntersectionObserver measures the
+    // clipped area, so it would never fire. Watch its parent instead.
+    const revealFor = new Map<Element, HTMLElement[]>();
+    for (const el of targets) {
+      const watched = el.dataset.reveal === "clip" && el.parentElement ? el.parentElement : el;
+      revealFor.set(watched, [...(revealFor.get(watched) ?? []), el]);
+    }
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
+            revealFor.get(entry.target)?.forEach((el) => el.classList.add("is-in"));
             observer.unobserve(entry.target);
           }
         }
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0 },
     );
-    targets.forEach((el) => observer.observe(el));
+    revealFor.forEach((_, watched) => observer.observe(watched));
     return () => observer.disconnect();
   }, [pathname]);
 
