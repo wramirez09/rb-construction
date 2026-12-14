@@ -3,6 +3,7 @@ import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { MobileActionBar } from "@/components/Header/MobileActionBar";
+import { ParallaxObserver } from "@/components/UI/ParallaxObserver";
 import { RevealObserver } from "@/components/UI/RevealObserver";
 import { baseOpenGraph, business, defaultShareImage, siteDescription } from "@/data/site";
 import "../styles/index.css";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileActionBar />
         <RevealObserver />
+        <ParallaxObserver />
       </body>
     </html>
   );

@@ -15,17 +15,24 @@ export function AreaSection() {
     <section id="about" aria-labelledby="about-h" className="bg-ground">
       <div className="container-site grid items-center gap-x-16 gap-y-12 py-section lg:grid-cols-12">
         <div className="relative lg:col-span-6" data-reveal="clip">
-          <Image
-            src="/images/services/carpentry-hero.jpg"
-            alt="Carpenter marking a cut line on a board with a pencil"
-            width={1800}
-            height={1200}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="block h-[clamp(320px,40vw,560px)] w-full rounded-[20px] object-cover object-[70%_30%]"
-          />
+          <div className="h-[clamp(320px,40vw,560px)] overflow-hidden rounded-[20px]">
+            <div data-parallax="0.1" className="-my-[8%] h-[116%]">
+              <Image
+                src="/images/services/carpentry-hero.jpg"
+                alt="Carpenter marking a cut line on a board with a pencil"
+                width={1800}
+                height={1200}
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="block h-full w-full object-cover object-[70%_30%]"
+              />
+            </div>
+          </div>
           <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-white/10 bg-ground/90 px-5 py-4 backdrop-blur">
             <span className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-brand" />
+              <span
+                aria-hidden="true"
+                className="h-2.5 w-2.5 rounded-full bg-brand"
+              />
               <span className="text-sm font-semibold text-ink">
                 {address.city}, {address.region}
               </span>
@@ -46,10 +53,11 @@ export function AreaSection() {
             Based in Streamwood. Working across Chicagoland.
           </h2>
           <p className="m-0 max-w-[56ch] text-lead text-muted" data-reveal>
-            From our base on Barrington Road, we build, repair and maintain homes, rental
-            properties and businesses across the greater Chicagoland area. {business.yearsOfExperience}{" "}
-            years in the trades means we&apos;ve seen most problems before, and you know what
-            the fix costs before we start.
+            From our base on Barrington Road, we build, repair and maintain
+            homes, rental properties and businesses across the greater
+            Chicagoland area. {business.yearsOfExperience} years in the trades
+            means we&apos;ve seen most problems before, and you know what the
+            fix costs before we start.
           </p>
 
           {serviceTowns.length > 0 && (
@@ -68,10 +76,15 @@ export function AreaSection() {
             </div>
           )}
 
-          <dl className="m-0 mt-2 grid grid-cols-3 gap-6 border-t border-white/10 pt-7" data-reveal>
+          <dl
+            className="m-0 mt-2 grid grid-cols-3 gap-6 border-t border-white/10 pt-7"
+            data-reveal
+          >
             {aboutStats.map((stat) => (
               <div key={stat.label} className="flex flex-col-reverse gap-1.5">
-                <dt className="text-sm leading-[1.4] text-muted">{stat.label}</dt>
+                <dt className="text-sm leading-[1.4] text-muted">
+                  {stat.label}
+                </dt>
                 <dd className="condensed m-0 font-display text-[clamp(40px,4.4vw,60px)] font-extrabold leading-none text-ink">
                   {stat.value}
                 </dd>

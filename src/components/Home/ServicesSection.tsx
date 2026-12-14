@@ -1,7 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/UI/Icon";
-import { defaultServiceHeroImage, getServicePage, tradeHref } from "@/data/services";
+import {
+  defaultServiceHeroImage,
+  getServicePage,
+  tradeHref,
+} from "@/data/services";
 import { getTrade, type TradeSlug } from "@/data/site";
 
 /**
@@ -11,7 +15,10 @@ import { getTrade, type TradeSlug } from "@/data/site";
  * is two columns, then one.
  */
 const layout: { slug: TradeSlug; cell: string }[] = [
-  { slug: "remodel", cell: "lg:col-span-6 lg:row-span-2 min-h-[340px] lg:min-h-[560px]" },
+  {
+    slug: "remodel",
+    cell: "lg:col-span-6 lg:row-span-2 min-h-[340px] lg:min-h-[560px]",
+  },
   { slug: "carpentry", cell: "lg:col-span-3" },
   { slug: "painting", cell: "lg:col-span-3" },
   { slug: "drywall", cell: "lg:col-span-3" },
@@ -19,7 +26,10 @@ const layout: { slug: TradeSlug; cell: string }[] = [
   { slug: "electrical", cell: "lg:col-span-4" },
   { slug: "hvac", cell: "lg:col-span-4" },
   { slug: "flooring", cell: "lg:col-span-4" },
-  { slug: "power-washing", cell: "sm:col-span-2 lg:col-span-12 lg:min-h-[220px]" },
+  {
+    slug: "power-washing",
+    cell: "sm:col-span-2 lg:col-span-12 lg:min-h-[220px]",
+  },
 ];
 
 export function ServicesSection() {
@@ -40,15 +50,17 @@ export function ServicesSection() {
             </h2>
           </div>
           <p className="m-0 max-w-[400px] text-body text-muted" data-reveal>
-            From a single repair to a full remodel, our crew covers it, so you&apos;re not
-            juggling contractors. Pick a trade to see what we handle.
+            From a single repair to a full remodel, our crew covers it, so
+            you&apos;re not juggling contractors. Pick a trade to see what we
+            handle.
           </p>
         </div>
 
         <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-12">
           {layout.map(({ slug, cell }, index) => {
             const trade = getTrade(slug);
-            const image = getServicePage(slug)?.heroImage ?? defaultServiceHeroImage;
+            const image =
+              getServicePage(slug)?.heroImage ?? defaultServiceHeroImage;
             const big = index === 0;
             const wide = slug === "power-washing";
             return (
@@ -62,16 +74,27 @@ export function ServicesSection() {
                   href={tradeHref(slug)}
                   className="bento-cell group relative flex flex-1 flex-col justify-end overflow-hidden rounded-[18px] border border-white/10 p-6 text-ink no-underline"
                 >
-                  <Image
-                    src={image.src}
-                    alt=""
-                    width={image.width}
-                    height={image.height}
-                    sizes={big ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw"}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full object-cover"
-                    style={{ objectPosition: wide ? "50% 55%" : image.objectPosition }}
-                  />
+                  <span
+                    data-parallax={big || wide ? "0.1" : "0.07"}
+                    className="absolute inset-x-0 -inset-y-[10%] block"
+                  >
+                    <Image
+                      src={image.src}
+                      alt=""
+                      width={image.width}
+                      height={image.height}
+                      sizes={
+                        big
+                          ? "(min-width: 1024px) 50vw, 100vw"
+                          : "(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw"
+                      }
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover"
+                      style={{
+                        objectPosition: wide ? "50% 55%" : image.objectPosition,
+                      }}
+                    />
+                  </span>
                   <span
                     aria-hidden="true"
                     className={`absolute inset-0 ${
@@ -82,7 +105,9 @@ export function ServicesSection() {
                   />
                   <span className="relative flex items-end justify-between gap-4">
                     <span className="flex flex-col gap-2">
-                      <span className="label text-accent">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="label text-accent">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
                       <span
                         className={`condensed font-display font-bold uppercase leading-[0.95] ${
                           big ? "text-[clamp(34px,4vw,56px)]" : "text-[28px]"

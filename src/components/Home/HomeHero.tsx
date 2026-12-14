@@ -80,15 +80,17 @@ export function HomeHero() {
       <div className="container-site pb-[clamp(56px,7vw,104px)] pt-[clamp(36px,4vw,56px)]">
         <div className="grid gap-5 lg:grid-cols-12">
           <div className="relative order-2 min-h-[240px] overflow-hidden rounded-[20px] lg:order-1 lg:col-span-7" data-reveal="clip">
-            <Image
-              src="/images/home/workshop-hero.jpg"
-              alt="Sander resting on fresh-cut lumber in a workshop"
-              width={2400}
-              height={1600}
-              priority
-              sizes="(min-width: 1024px) 58vw, 100vw"
-              className="absolute inset-0 h-full w-full object-cover object-[40%_45%]"
-            />
+            <div data-parallax="0.12" className="absolute inset-x-0 -inset-y-[12%]">
+              <Image
+                src="/images/home/workshop-hero.jpg"
+                alt="Sander resting on fresh-cut lumber in a workshop"
+                width={2400}
+                height={1600}
+                priority
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                className="h-full w-full object-cover object-[40%_45%]"
+              />
+            </div>
             <div
               aria-hidden="true"
               className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ground/80 to-transparent"
