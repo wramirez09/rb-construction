@@ -6,14 +6,18 @@ import { business, getTrade, tradeListOrder } from "@/data/site";
 
 const headingClass =
   "m-0 text-[13px] font-semibold uppercase leading-[1.2] tracking-[0.1em] text-faint";
-const listClass = "m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-[1.5]";
+const listClass =
+  "m-0 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-[1.5]";
 const linkClass = "text-muted no-underline hover:text-white";
 
 const Footer = () => {
   const { address, phone, email } = business;
 
   return (
-    <footer id="contact" className="flex-[1_0_auto] border-t border-white/[0.06] bg-footer leading-[normal]">
+    <footer
+      id="contact"
+      className="flex-[1_0_auto] border-t border-white/[0.06] bg-footer leading-[normal]"
+    >
       <div className="container-site flex flex-col gap-14 pb-9 pt-[72px]">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-x-12 gap-y-10">
           <div className="flex flex-col gap-[18px]">
@@ -27,7 +31,9 @@ const Footer = () => {
             <p className="m-0 max-w-[260px] text-[15px] leading-[1.6] text-muted">
               {business.tagline}
             </p>
-            <p className="m-0 text-sm leading-[1.4] text-faint">{business.serviceArea}</p>
+            <p className="m-0 text-sm leading-[1.4] text-faint">
+              {business.serviceArea}
+            </p>
           </div>
 
           <div className="flex flex-col gap-[18px]">
@@ -73,11 +79,18 @@ const Footer = () => {
             <h2 className={headingClass}>Contact</h2>
             <address className="flex flex-col gap-2.5 text-[15px] not-italic leading-[1.6] text-muted">
               <span>
-                {address.street}
-                <br />
+                {address.street && (
+                  <>
+                    {address.street}
+                    <br />
+                  </>
+                )}
                 {address.city}, {address.region} {address.postalCode}
               </span>
-              <a href={phone.href} className="font-semibold text-ink no-underline hover:text-white">
+              <a
+                href={phone.href}
+                className="font-semibold text-ink no-underline hover:text-white"
+              >
                 {phone.display}
               </a>
               <a

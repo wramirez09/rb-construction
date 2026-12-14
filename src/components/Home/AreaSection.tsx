@@ -6,7 +6,12 @@ import { business } from "@/data/site";
 /** About + service area: who 1 Stop is and where they work (local trust and local search). */
 export function AreaSection() {
   const { address } = business;
-  const fullAddress = `${address.street}, ${address.city}, ${address.region} ${address.postalCode}`;
+  const fullAddress = [
+    address.street,
+    `${address.city}, ${address.region} ${address.postalCode}`,
+  ]
+    .filter(Boolean)
+    .join(", ");
   const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     `${business.name}, ${fullAddress}`,
   )}`;
@@ -50,14 +55,14 @@ export function AreaSection() {
             className="condensed m-0 font-display text-display-2 font-extrabold uppercase text-ink text-balance"
             data-reveal
           >
-            Based in Streamwood. Working across Chicagoland.
+            Based in Wauconda. Working across Chicagoland.
           </h2>
           <p className="m-0 max-w-[56ch] text-lead text-muted" data-reveal>
-            From our base on Barrington Road, we build, repair and maintain
-            homes, rental properties and businesses across the greater
-            Chicagoland area. {business.yearsOfExperience} years in the trades
-            means we&apos;ve seen most problems before, and you know what the
-            fix costs before we start.
+            From our base in Wauconda, we build, repair and maintain homes,
+            rental properties and businesses across the greater Chicagoland
+            area. {business.yearsOfExperience} years in the trades means
+            we&apos;ve seen most problems before, and you know what the fix
+            costs before we start.
           </p>
 
           {serviceTowns.length > 0 && (

@@ -6,12 +6,12 @@ import {
   getServicePage,
   tradeHref,
 } from "@/data/services";
-import { getTrade, type TradeSlug } from "@/data/site";
+import { getTrade, trades, type TradeSlug } from "@/data/site";
 
 /**
- * Bento of the nine trades, each on its own photo. Cell sizes vary on
- * purpose: remodeling (the biggest jobs) leads, power washing closes as a
- * wide exterior band. Grid placement only applies from 1024px; below that it
+ * Bento of the trades, each on its own photo. Cell sizes vary on
+ * purpose: remodeling (the biggest jobs) leads, plumbing and power washing
+ * close as a pair of wide cells. Grid placement only applies from 1024px; below that it
  * is two columns, then one.
  */
 const layout: { slug: TradeSlug; cell: string }[] = [
@@ -26,10 +26,8 @@ const layout: { slug: TradeSlug; cell: string }[] = [
   { slug: "electrical", cell: "lg:col-span-4" },
   { slug: "hvac", cell: "lg:col-span-4" },
   { slug: "flooring", cell: "lg:col-span-4" },
-  {
-    slug: "power-washing",
-    cell: "sm:col-span-2 lg:col-span-12 lg:min-h-[220px]",
-  },
+  { slug: "plumbing", cell: "lg:col-span-6 lg:min-h-[240px]" },
+  { slug: "power-washing", cell: "lg:col-span-6 lg:min-h-[240px]" },
 ];
 
 export function ServicesSection() {
@@ -39,7 +37,7 @@ export function ServicesSection() {
         <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
           <div className="flex max-w-[680px] flex-col gap-5">
             <p className="label text-accent" data-reveal>
-              Services · 9 trades
+              Services · {trades.length} trades
             </p>
             <h2
               id="services-h"

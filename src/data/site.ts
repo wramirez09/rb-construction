@@ -16,10 +16,14 @@ export const business = {
   },
   email: "sales@1stoppropertymaintenance.com",
   address: {
-    street: "684 S Barrington Rd, Suite 141",
-    city: "Streamwood",
+    /**
+     * Street line of the Wauconda office. Empty until the owner confirms it;
+     * pages then show only "Wauconda, IL 60084".
+     */
+    street: "",
+    city: "Wauconda",
     region: "IL",
-    postalCode: "60107",
+    postalCode: "60084",
     country: "US",
   },
   yearsOfExperience: 25,
@@ -55,7 +59,7 @@ export const defaultShareImage = {
 
 /** Default meta description (the home hero lead). */
 export const siteDescription =
-  "Construction, repairs and ongoing maintenance for homes, rental properties and businesses. Nine trades, one team, and a free estimate before any work begins.";
+  "Construction, repairs and ongoing maintenance for homes, rental properties and businesses. Ten trades, one team, and a free estimate before any work begins.";
 
 /** Sections of the home page that the main navigation points to. */
 export type SectionId = "services" | "plans" | "about" | "faq" | "contact";
@@ -76,6 +80,7 @@ export type TradeSlug =
   | "flooring"
   | "hvac"
   | "painting"
+  | "plumbing"
   | "power-washing"
   | "tiling";
 
@@ -90,7 +95,7 @@ export type Trade = {
   icon: IconName;
 };
 
-/** The nine trades, in the order the home page lists them. */
+/** The trades, in the order the home page lists them. */
 export const trades: Trade[] = [
   {
     slug: "remodel",
@@ -130,6 +135,12 @@ export const trades: Trade[] = [
     icon: "thermometer",
   },
   {
+    slug: "plumbing",
+    name: "Plumbing",
+    summary: "Leaks, fixtures, drains and water heaters, repaired or replaced.",
+    icon: "droplet",
+  },
+  {
     slug: "painting",
     name: "Painting",
     summary: "Interior and exterior painting, with the prep done properly.",
@@ -157,6 +168,7 @@ export const tradeListOrder: TradeSlug[] = [
   "tiling",
   "carpentry",
   "electrical",
+  "plumbing",
   "hvac",
   "power-washing",
   "remodel",

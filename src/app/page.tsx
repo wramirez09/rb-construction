@@ -29,7 +29,7 @@ const businessJsonLd = {
   logo: `${siteUrl}/images/header/stop-logo.png`,
   address: {
     "@type": "PostalAddress",
-    streetAddress: business.address.street,
+    ...(business.address.street ? { streetAddress: business.address.street } : {}),
     addressLocality: business.address.city,
     addressRegion: business.address.region,
     postalCode: business.address.postalCode,

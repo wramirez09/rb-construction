@@ -56,21 +56,21 @@ export const planAudiences: { title: string; body: string }[] = [
 ];
 
 /**
- * Towns named in the "Where we work" section: Streamwood and its neighbours
- * in the northwest suburbs. Edit to match where the owner takes work; the
+ * Towns named in the "Where we work" section: Wauconda and its neighbours
+ * in Lake County. Edit to match where the owner takes work; the
  * list is hidden if emptied.
  */
 export const serviceTowns: string[] = [
-  "Streamwood",
-  "Bartlett",
-  "Hanover Park",
-  "Hoffman Estates",
-  "Schaumburg",
-  "Elgin",
-  "South Elgin",
-  "Carol Stream",
-  "Bloomingdale",
-  "Roselle",
+  "Wauconda",
+  "Island Lake",
+  "Lake Zurich",
+  "Hawthorn Woods",
+  "Barrington",
+  "Volo",
+  "Mundelein",
+  "Round Lake",
+  "Grayslake",
+  "Libertyville",
 ];
 
 export const planInclusions = [

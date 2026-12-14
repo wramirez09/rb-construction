@@ -1,10 +1,6 @@
 import { Fragment } from "react";
 import { Icon } from "@/components/UI/Icon";
-import {
-  business,
-  estimateAssurances,
-  estimateNextSteps,
-} from "@/data/site";
+import { business, estimateAssurances, estimateNextSteps } from "@/data/site";
 
 const panelClass =
   "flex flex-col gap-5 rounded-[20px] border border-white/[0.08] bg-band p-7";
@@ -44,8 +40,12 @@ export function EstimateAside() {
           <div>
             <dt className={termClass}>Office</dt>
             <dd className={`${detailClass} text-muted`}>
-              {address.street}
-              <br />
+              {address.street && (
+                <>
+                  {address.street}
+                  <br />
+                </>
+              )}
               {address.city}, {address.region} {address.postalCode}
             </dd>
           </div>
@@ -80,7 +80,9 @@ export function EstimateAside() {
                 <span className="text-[15px] font-semibold leading-[1.4] text-ink">
                   {step.title}
                 </span>
-                <span className="text-sm leading-[1.5] text-muted">{step.body}</span>
+                <span className="text-sm leading-[1.5] text-muted">
+                  {step.body}
+                </span>
               </span>
             </li>
           ))}
@@ -90,7 +92,12 @@ export function EstimateAside() {
       <ul className="m-0 flex list-none flex-col gap-3 px-1 pb-0 pt-1 text-sm leading-[1.4] text-muted">
         {estimateAssurances.map((line) => (
           <li key={line} className="flex items-center gap-2.5">
-            <Icon name="check" size={16} strokeWidth={2.4} className="flex-none text-accent" />
+            <Icon
+              name="check"
+              size={16}
+              strokeWidth={2.4}
+              className="flex-none text-accent"
+            />
             {line}
           </li>
         ))}
