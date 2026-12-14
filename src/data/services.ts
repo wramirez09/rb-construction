@@ -72,10 +72,10 @@ const finishStep = (body: string) => ({ title: "We finish on schedule", body });
 export const servicePages: ServicePage[] = [
   {
     slug: "drywall",
-    metaTitle: "Drywall repair & installation in Streamwood & Chicagoland",
+    metaTitle: "Drywall repair in Wauconda, IL",
     eyebrow: "Drywall · Greater Chicagoland",
     title: "Drywall repair & installation, finished paint-ready.",
-    lead: "From a doorknob hole to a finished basement, our crew hangs, tapes and finishes drywall that's ready for paint. Serving Streamwood and the greater Chicagoland area.",
+    lead: "From a doorknob hole to a finished basement, our crew hangs, tapes and finishes drywall that's ready for paint. Serving Wauconda and the greater Chicagoland area.",
     heroImage: {
       src: "/images/services/drywall-hero.jpg",
       alt: "Crew member sanding a ceiling from a ladder on a renovation job",
@@ -171,10 +171,10 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "remodel",
-    metaTitle: "Bathroom & kitchen remodeling in Streamwood & Chicagoland",
+    metaTitle: "Bath & kitchen remodeling, Wauconda IL",
     eyebrow: "Bathroom & kitchen remodeling · Greater Chicagoland",
     title: "Bathroom & kitchen remodeling, planned and built start to finish.",
-    lead: "From a few updates to a full remodel, one crew plans and builds your bathroom or kitchen start to finish. Serving Streamwood and the greater Chicagoland area.",
+    lead: "From a few updates to a full remodel, one crew plans and builds your bathroom or kitchen start to finish. Serving Wauconda and the greater Chicagoland area.",
     // Photo: https://unsplash.com/photos/fio8T7t4AY8 (Unsplash License)
     heroImage: {
       src: "/images/services/remodel-hero.jpg",
@@ -271,10 +271,10 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "carpentry",
-    metaTitle: "Carpentry in Streamwood & Chicagoland",
+    metaTitle: "Carpentry in Wauconda, IL",
     eyebrow: "Carpentry · Greater Chicagoland",
     title: "Carpentry and trim work, measured and fitted right.",
-    lead: "From a sticking door to new trim and framing, our crew measures carefully and fits every piece right. Serving Streamwood and the greater Chicagoland area.",
+    lead: "From a sticking door to new trim and framing, our crew measures carefully and fits every piece right. Serving Wauconda and the greater Chicagoland area.",
     // Photo: https://unsplash.com/photos/GfYA6q5ESLI (Unsplash License)
     heroImage: {
       src: "/images/services/carpentry-hero.jpg",
@@ -371,10 +371,10 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "electrical",
-    metaTitle: "Electrical repairs in Streamwood & Chicagoland",
+    metaTitle: "Electrical repairs in Wauconda, IL",
     eyebrow: "Electrical · Greater Chicagoland",
     title: "Fixtures, outlets and electrical repairs, handled by one team.",
-    lead: "From an outlet that quit to new light fixtures, we handle everyday electrical repairs around the property. Serving Streamwood and the greater Chicagoland area.",
+    lead: "From an outlet that quit to new light fixtures, we handle everyday electrical repairs around the property. Serving Wauconda and the greater Chicagoland area.",
     // Photo: https://unsplash.com/photos/U3GiK1u5j24 (Unsplash License)
     heroImage: {
       src: "/images/services/electrical-hero.jpg",
@@ -457,7 +457,7 @@ export const servicePages: ServicePage[] = [
         {
           question: "Can you do electrical work as part of a remodel?",
           answer:
-            "Yes. Electrical is one of our nine trades, so fixture and outlet work can be scheduled alongside drywall, painting or a remodel.",
+            "Yes. Electrical is one of our ten trades, so fixture and outlet work can be scheduled alongside drywall, painting or a remodel.",
         },
         warrantyFaq,
       ],
@@ -471,10 +471,10 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "flooring",
-    metaTitle: "Flooring in Streamwood & Chicagoland",
+    metaTitle: "Flooring installation in Wauconda, IL",
     eyebrow: "Flooring · Greater Chicagoland",
     title: "Flooring installation & repair, with clean edges and transitions.",
-    lead: "From a damaged plank to new floors throughout, our crew installs and repairs hardwood, laminate, vinyl and tile. Serving Streamwood and the greater Chicagoland area.",
+    lead: "From a damaged plank to new floors throughout, our crew installs and repairs hardwood, laminate, vinyl and tile. Serving Wauconda and the greater Chicagoland area.",
     // Photo: https://unsplash.com/photos/otPR5svgvHw (Unsplash License)
     heroImage: {
       src: "/images/services/flooring-hero.jpg",
@@ -571,10 +571,10 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "hvac",
-    metaTitle: "HVAC in Streamwood & Chicagoland",
+    metaTitle: "HVAC repair in Wauconda, IL",
     eyebrow: "HVAC · Greater Chicagoland",
     title: "HVAC servicing & repairs, plus seasonal checks before the weather turns.",
-    lead: "From a furnace that won't keep up to routine seasonal checks, we service and repair heating and cooling. Serving Streamwood and the greater Chicagoland area.",
+    lead: "From a furnace that won't keep up to routine seasonal checks, we service and repair heating and cooling. Serving Wauconda and the greater Chicagoland area.",
     // Photo: https://unsplash.com/photos/gSvCiyLnCeU (Unsplash License)
     heroImage: {
       src: "/images/services/hvac-hero.jpg",
@@ -671,10 +671,10 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "painting",
-    metaTitle: "Painting in Streamwood & Chicagoland",
+    metaTitle: "Painting in Wauconda, IL",
     eyebrow: "Painting · Greater Chicagoland",
     title: "Interior & exterior painting, with the prep done properly.",
-    lead: "From one room to a whole building inside and out, our crew preps, primes and paints for a clean finish. Serving Streamwood and the greater Chicagoland area.",
+    lead: "From one room to a whole building inside and out, our crew preps, primes and paints for a clean finish. Serving Wauconda and the greater Chicagoland area.",
     // Photo: https://unsplash.com/photos/Cl-OpYWFFm0 (Unsplash License)
     heroImage: {
       src: "/images/services/painting-hero.jpg",
@@ -770,10 +770,10 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "power-washing",
-    metaTitle: "Power washing in Streamwood & Chicagoland",
+    metaTitle: "Power washing in Wauconda, IL",
     eyebrow: "Power washing · Greater Chicagoland",
     title: "Power washing for siding, decks and driveways, cleaned back to bright.",
-    lead: "From a stained walkway to a whole house of siding, our crew power washes outdoor surfaces back to bright. Serving Streamwood and the greater Chicagoland area.",
+    lead: "From a stained walkway to a whole house of siding, our crew power washes outdoor surfaces back to bright. Serving Wauconda and the greater Chicagoland area.",
     // Photo: https://unsplash.com/photos/wPBLuCOLNDg (Unsplash License)
     heroImage: {
       src: "/images/services/power-washing-hero.jpg",
@@ -869,10 +869,10 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "tiling",
-    metaTitle: "Tiling in Streamwood & Chicagoland",
+    metaTitle: "Tile installation in Wauconda, IL",
     eyebrow: "Tiling · Greater Chicagoland",
     title: "Tile installation & repair, laid out and finished clean.",
-    lead: "From a kitchen backsplash to a full shower, our crew lays out, sets and grouts tile for a clean, even finish. Serving Streamwood and the greater Chicagoland area.",
+    lead: "From a kitchen backsplash to a full shower, our crew lays out, sets and grouts tile for a clean, even finish. Serving Wauconda and the greater Chicagoland area.",
     // Photo: https://unsplash.com/photos/ds3h6pJye7Q (Unsplash License)
     heroImage: {
       src: "/images/services/tiling-hero.jpg",
@@ -965,6 +965,98 @@ export const servicePages: ServicePage[] = [
       body: "Tell us what needs doing and we'll take it from there. No obligation, no surprises.",
     },
     backLinkLabel: "Back to tiling services",
+  },
+  {
+    slug: "plumbing",
+    metaTitle: "Plumbing repairs in Wauconda, IL",
+    eyebrow: "Plumbing · Greater Chicagoland",
+    title: "Plumbing repairs, from a dripping faucet to a new water heater.",
+    lead: "From a leak under the sink to fixtures for a remodel, we repair and replace plumbing around the property. Serving Wauconda and the greater Chicagoland area.",
+    // No plumbing photo yet: uses the default workshop photo until one is added.
+    handles: {
+      title: "Every plumbing job, from a slow drain to a new fixture.",
+      intro:
+        "Small repairs and fixture swaps get the same care: we find the cause, explain the fix and quote it before any work begins.",
+      items: [
+        {
+          icon: "droplet",
+          title: "Leak repairs",
+          body: "Dripping faucets, leaking supply lines and pipes under sinks found and fixed.",
+        },
+        {
+          icon: "tool",
+          title: "Fixture installs",
+          body: "Faucets, sinks, toilets and shower valves installed or replaced.",
+        },
+        {
+          icon: "filter",
+          title: "Clogged drains",
+          body: "Slow and blocked sink, tub and shower drains cleared.",
+        },
+        {
+          icon: "thermometer",
+          title: "Water heaters",
+          body: "Water heaters checked, repaired or replaced when they stop keeping up.",
+        },
+        {
+          icon: "bath",
+          title: "Remodel plumbing",
+          body: "Fixtures and connections for a bathroom or kitchen remodel, done by the same crew.",
+        },
+        {
+          icon: "clipboard",
+          title: "Maintenance plans",
+          body: "Seasonal plumbing checks can be part of a custom maintenance plan for your property.",
+        },
+      ],
+    },
+    process: {
+      title: "From first call to finished job in three steps.",
+      steps: [
+        estimateStep(
+          "Call 224 500 4842 or send the estimate form. Tell us what's leaking, clogged or needs replacing, and add photos if you have them.",
+        ),
+        assessStep("the plumbing"),
+        finishStep(
+          "We work to the schedule we set together and clean up when the job is done.",
+        ),
+      ],
+    },
+    projects: {
+      intro: "Photos from recent 1 Stop plumbing jobs around Chicagoland.",
+      items: [],
+    },
+    faq: {
+      eyebrow: "Plumbing FAQ",
+      items: [
+        {
+          question: "Do you offer free estimates?",
+          answer:
+            "Yes. Every plumbing job starts with a free, no-obligation estimate. We look at the problem and give you a detailed quote before any work begins.",
+        },
+        {
+          question: "What plumbing work do you do?",
+          answer:
+            "Leak repairs, fixture installs and replacements, clogged drains and water heaters at homes, rental properties and businesses.",
+        },
+        {
+          question: "Can you do the plumbing for my remodel?",
+          answer:
+            "Yes. Plumbing is one of our ten trades, so fixtures and connections can be scheduled alongside the tile, drywall and paint.",
+        },
+        {
+          question: "How long will the work take?",
+          answer:
+            "It depends on what we find. Once we've seen the job, we'll give you a clear schedule and keep to it.",
+        },
+        warrantyFaq,
+      ],
+    },
+    cta: {
+      title: "Get your free plumbing estimate.",
+      body: "Tell us what needs fixing and we'll take it from there. No obligation, no surprises.",
+    },
+    backLinkLabel: "Back to plumbing services",
   },
 ];
 

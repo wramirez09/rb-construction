@@ -10,12 +10,12 @@ import { RecentWorkSection } from "@/components/Service/RecentWorkSection";
 import { ServiceHero } from "@/components/Service/ServiceHero";
 import { googleReviews } from "@/data/reviews";
 import {
-  defaultServiceHeroImage,
   estimateHref,
   getServicePage,
   servicePages,
 } from "@/data/services";
-import { baseOpenGraph, getTrade, siteUrl } from "@/data/site";
+import { business, getTrade, siteUrl } from "@/data/site";
+import { pageMeta } from "@/lib/seo";
 
 type Props = { params: { slug: string } };
 
@@ -29,18 +29,17 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const service = getServicePage(params.slug);
   if (!service) return {};
-  const hero = service.heroImage ?? defaultServiceHeroImage;
+  const description = service.metaDescription ?? service.lead;
   return {
     title: service.metaTitle,
-    description: service.metaDescription ?? service.lead,
-    // A page-level openGraph replaces the layout's, so the shared fields are
-    // spread back in. The trade's hero photo is its share image.
-    openGraph: {
-      ...baseOpenGraph,
-      images: [
-        { url: `${siteUrl}${hero.src}`, width: hero.width, height: hero.height, alt: hero.alt },
-      ],
-    },
+    description,
+    ...pageMeta({
+      path: `/services/${service.slug}`,
+      title: `${service.metaTitle} | ${business.name}`,
+      description,
+      shareImage: service.slug,
+      shareImageAlt: `${getTrade(service.slug).name} by ${business.name}`,
+    }),
   };
 }
 

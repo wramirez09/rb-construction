@@ -56,11 +56,22 @@ export const planAudiences: { title: string; body: string }[] = [
 ];
 
 /**
- * Towns named in the "Where we work" section. Left empty until the owner
- * confirms where they take work; the list is hidden while empty.
- * For example: ["Streamwood", "Bartlett", "Elgin", "Hoffman Estates", "Schaumburg"].
+ * Towns named in the "Where we work" section: Wauconda and its neighbours
+ * in Lake County. Edit to match where the owner takes work; the
+ * list is hidden if emptied.
  */
-export const serviceTowns: string[] = [];
+export const serviceTowns: string[] = [
+  "Wauconda",
+  "Island Lake",
+  "Lake Zurich",
+  "Hawthorn Woods",
+  "Barrington",
+  "Volo",
+  "Mundelein",
+  "Round Lake",
+  "Grayslake",
+  "Libertyville",
+];
 
 export const planInclusions = [
   "Free first consultation and property assessment",

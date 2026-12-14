@@ -5,7 +5,8 @@ import Header from "@/components/Header";
 import { MobileActionBar } from "@/components/Header/MobileActionBar";
 import { ParallaxObserver } from "@/components/UI/ParallaxObserver";
 import { RevealObserver } from "@/components/UI/RevealObserver";
-import { baseOpenGraph, business, defaultShareImage, siteDescription } from "@/data/site";
+import { business, siteDescription, siteUrl } from "@/data/site";
+import { homeTitle, pageMeta } from "@/lib/seo";
 import "../styles/index.css";
 
 const inter = Inter({
@@ -33,15 +34,26 @@ const mono = JetBrains_Mono({
   preload: false,
 });
 
+const fallbackMeta = pageMeta({
+  path: "/",
+  title: homeTitle,
+  description: siteDescription,
+  shareImage: "home",
+  shareImageAlt: `${business.name}: one crew for the whole fix-it list`,
+});
+
 export const metadata: Metadata = {
+  // Base for every relative canonical, og:url and share-image URL.
+  metadataBase: new URL(siteUrl),
   title: {
-    default: `${business.name} | Construction & maintenance in Chicagoland`,
+    default: homeTitle,
     template: `%s | ${business.name}`,
   },
   description: siteDescription,
-  openGraph: { ...baseOpenGraph, images: [defaultShareImage] },
-  // X/Twitter takes its image from the Open Graph image above.
-  twitter: { card: "summary_large_image" },
+  // Fallback share tags for pages without their own (such as the 404). No
+  // canonical here: each page sets its own.
+  openGraph: fallbackMeta.openGraph,
+  twitter: fallbackMeta.twitter,
 };
 
 export const viewport: Viewport = {
