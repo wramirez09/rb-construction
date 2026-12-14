@@ -4,13 +4,23 @@ import EstimateForm from "@/components/Estimate/EstimateForm";
 import { Breadcrumbs } from "@/components/UI/Breadcrumbs";
 import { servicePages } from "@/data/services";
 import { business } from "@/data/site";
+import { pageMeta } from "@/lib/seo";
 
 const description =
   "Share a few details and we'll follow up to schedule your free, no-obligation estimate. Prefer to talk? Call 224 500 4842.";
 
+const title = "Free estimate";
+
 export const metadata: Metadata = {
-  title: "Free estimate",
+  title,
   description,
+  ...pageMeta({
+    path: "/estimate",
+    title: `${title} | ${business.name}`,
+    description,
+    shareImage: "estimate",
+    shareImageAlt: `Request a free estimate from ${business.name}`,
+  }),
 };
 
 const servicePageLinks = Object.fromEntries(

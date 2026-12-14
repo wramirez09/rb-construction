@@ -59,6 +59,7 @@ export function ServiceHero({ service }: { service: ServicePage }) {
               width={heroImage.width}
               height={heroImage.height}
               priority
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="block h-[clamp(320px,40vw,560px)] w-full rounded-[20px] object-cover"
               style={{ objectPosition: heroImage.objectPosition }}
             />

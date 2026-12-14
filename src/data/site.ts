@@ -49,14 +49,6 @@ export const baseOpenGraph = {
   locale: "en_US",
 } as const;
 
-/** Share image for pages without a photo of their own. */
-export const defaultShareImage = {
-  url: `${siteUrl}/images/home/workshop-hero.jpg`,
-  width: 2400,
-  height: 1600,
-  alt: "Sander resting on fresh-cut lumber in a workshop",
-};
-
 /** Default meta description (the home hero lead). */
 export const siteDescription =
   "Construction, repairs and ongoing maintenance for homes, rental properties and businesses. Ten trades, one team, and a free estimate before any work begins.";

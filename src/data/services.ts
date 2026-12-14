@@ -72,7 +72,7 @@ const finishStep = (body: string) => ({ title: "We finish on schedule", body });
 export const servicePages: ServicePage[] = [
   {
     slug: "drywall",
-    metaTitle: "Drywall repair & installation in Wauconda & Chicagoland",
+    metaTitle: "Drywall repair in Wauconda, IL",
     eyebrow: "Drywall · Greater Chicagoland",
     title: "Drywall repair & installation, finished paint-ready.",
     lead: "From a doorknob hole to a finished basement, our crew hangs, tapes and finishes drywall that's ready for paint. Serving Wauconda and the greater Chicagoland area.",
@@ -171,7 +171,7 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "remodel",
-    metaTitle: "Bathroom & kitchen remodeling in Wauconda & Chicagoland",
+    metaTitle: "Bath & kitchen remodeling, Wauconda IL",
     eyebrow: "Bathroom & kitchen remodeling · Greater Chicagoland",
     title: "Bathroom & kitchen remodeling, planned and built start to finish.",
     lead: "From a few updates to a full remodel, one crew plans and builds your bathroom or kitchen start to finish. Serving Wauconda and the greater Chicagoland area.",
@@ -271,7 +271,7 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "carpentry",
-    metaTitle: "Carpentry in Wauconda & Chicagoland",
+    metaTitle: "Carpentry in Wauconda, IL",
     eyebrow: "Carpentry · Greater Chicagoland",
     title: "Carpentry and trim work, measured and fitted right.",
     lead: "From a sticking door to new trim and framing, our crew measures carefully and fits every piece right. Serving Wauconda and the greater Chicagoland area.",
@@ -371,7 +371,7 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "electrical",
-    metaTitle: "Electrical repairs in Wauconda & Chicagoland",
+    metaTitle: "Electrical repairs in Wauconda, IL",
     eyebrow: "Electrical · Greater Chicagoland",
     title: "Fixtures, outlets and electrical repairs, handled by one team.",
     lead: "From an outlet that quit to new light fixtures, we handle everyday electrical repairs around the property. Serving Wauconda and the greater Chicagoland area.",
@@ -471,7 +471,7 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "flooring",
-    metaTitle: "Flooring in Wauconda & Chicagoland",
+    metaTitle: "Flooring installation in Wauconda, IL",
     eyebrow: "Flooring · Greater Chicagoland",
     title: "Flooring installation & repair, with clean edges and transitions.",
     lead: "From a damaged plank to new floors throughout, our crew installs and repairs hardwood, laminate, vinyl and tile. Serving Wauconda and the greater Chicagoland area.",
@@ -571,7 +571,7 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "hvac",
-    metaTitle: "HVAC in Wauconda & Chicagoland",
+    metaTitle: "HVAC repair in Wauconda, IL",
     eyebrow: "HVAC · Greater Chicagoland",
     title: "HVAC servicing & repairs, plus seasonal checks before the weather turns.",
     lead: "From a furnace that won't keep up to routine seasonal checks, we service and repair heating and cooling. Serving Wauconda and the greater Chicagoland area.",
@@ -671,7 +671,7 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "painting",
-    metaTitle: "Painting in Wauconda & Chicagoland",
+    metaTitle: "Painting in Wauconda, IL",
     eyebrow: "Painting · Greater Chicagoland",
     title: "Interior & exterior painting, with the prep done properly.",
     lead: "From one room to a whole building inside and out, our crew preps, primes and paints for a clean finish. Serving Wauconda and the greater Chicagoland area.",
@@ -770,7 +770,7 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "power-washing",
-    metaTitle: "Power washing in Wauconda & Chicagoland",
+    metaTitle: "Power washing in Wauconda, IL",
     eyebrow: "Power washing · Greater Chicagoland",
     title: "Power washing for siding, decks and driveways, cleaned back to bright.",
     lead: "From a stained walkway to a whole house of siding, our crew power washes outdoor surfaces back to bright. Serving Wauconda and the greater Chicagoland area.",
@@ -869,7 +869,7 @@ export const servicePages: ServicePage[] = [
 
   {
     slug: "tiling",
-    metaTitle: "Tiling in Wauconda & Chicagoland",
+    metaTitle: "Tile installation in Wauconda, IL",
     eyebrow: "Tiling · Greater Chicagoland",
     title: "Tile installation & repair, laid out and finished clean.",
     lead: "From a kitchen backsplash to a full shower, our crew lays out, sets and grouts tile for a clean, even finish. Serving Wauconda and the greater Chicagoland area.",
@@ -968,7 +968,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "plumbing",
-    metaTitle: "Plumbing repairs in Wauconda & Chicagoland",
+    metaTitle: "Plumbing repairs in Wauconda, IL",
     eyebrow: "Plumbing · Greater Chicagoland",
     title: "Plumbing repairs, from a dripping faucet to a new water heater.",
     lead: "From a leak under the sink to fixtures for a remodel, we repair and replace plumbing around the property. Serving Wauconda and the greater Chicagoland area.",
