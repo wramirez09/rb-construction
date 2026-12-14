@@ -25,6 +25,14 @@ const config: Config = {
           hover: "#B81616",
         },
         accent: "#F26B63", // red for small text and icons on the dark ground
+        // Light "paper" sections that break up the dark pages (redesign, Dec 2026).
+        paper: {
+          DEFAULT: "#F2EEE6", // warm job-sheet white
+          deep: "#E9E3D8", // cards and rules on paper
+        },
+        soot: "#14171C", // text on paper (15.5:1)
+        slate: "#565C66", // secondary text on paper (5.8:1)
+        brick: "#B81616", // small red text on paper (5.7:1)
       },
       fontFamily: {
         sans: [
@@ -35,14 +43,20 @@ const config: Config = {
           "Roboto",
           "sans-serif",
         ],
-        display: [
-          "var(--font-inter-tight)",
-          "var(--font-inter)",
-          "system-ui",
-          "sans-serif",
+        display: ["var(--font-archivo)", "var(--font-inter)", "system-ui", "sans-serif"],
+        mono: [
+          "var(--font-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace",
         ],
       },
       fontSize: {
+        // Condensed display sizes for the home page (Archivo at 72% width).
+        mega: ["clamp(52px, 9.2vw, 148px)", { lineHeight: "0.9", letterSpacing: "-0.025em" }],
+        "display-2": ["clamp(40px, 5.6vw, 84px)", { lineHeight: "0.95", letterSpacing: "-0.02em" }],
+        label: ["12px", { lineHeight: "1.3", letterSpacing: "0.08em" }],
         eyebrow: ["13px", { lineHeight: "1.2", letterSpacing: "0.12em" }],
         "h1-home": [
           "clamp(40px, 4.8vw, 66px)",

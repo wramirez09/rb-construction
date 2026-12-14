@@ -4,31 +4,66 @@ import type { FaqItem } from "@/data/types";
 
 /** Home page copy, as written in the design. */
 
-export const whyItems: { icon: IconName; title: string; body: string }[] = [
+/** Hero fact strip. Facts the site already states; nothing invented. */
+export const heroFacts: { value: string; label: string }[] = [
+  { value: `${business.yearsOfExperience} yrs`, label: "In the trades" },
+  { value: String(trades.length), label: "Trades, one crew" },
+  { value: "$0", label: "Estimates, always" },
+  { value: "Res/Com", label: "Residential & commercial" },
+];
+
+/** "The usual way" vs "With 1 Stop" comparison. */
+export const comparison = {
+  usual: [
+    "A separate call, quote and schedule for every trade",
+    "The painter waits on the drywaller, who waits on the electrician",
+    "Nobody owns the finish when one trade's work touches another's",
+    "A stack of invoices and a weekend of follow-up calls",
+  ],
+  oneStop: [
+    "One call and one site visit for the whole list",
+    "One written quote before any work starts",
+    "Trades lined up in the right order by one crew",
+    "Work backed by warranty, and one number to call",
+  ],
+};
+
+/** "How it works" steps on the home page. */
+export const processSteps: { title: string; body: string }[] = [
   {
-    icon: "tag",
-    title: "Free estimates",
-    body: "Transparent pricing from the start, with a detailed quote before any work begins.",
+    title: "Tell us what's on the list",
+    body: "Call, or send the estimate form with the trades you need. Add photos if you have them; they help us come prepared.",
   },
   {
-    icon: "shieldCheck",
-    title: "Expert craftsmanship",
-    body: "Quality you can trust, with warranties on our construction and maintenance work.",
+    title: "We walk the property",
+    body: "We look at the job on site, ask the questions that change the price, and note anything else we spot along the way.",
   },
   {
-    icon: "clock",
-    title: "Timely project completion",
-    body: "On schedule, every time. You get a clear timeline once we've seen the project.",
+    title: "You get one written quote",
+    body: "A detailed quote for the whole list, before any work begins. No obligation and no pressure; you decide.",
   },
   {
-    icon: "calendar",
-    title: "Comprehensive maintenance",
-    body: "Routine inspections and seasonal checks that protect your investment long-term.",
+    title: "One crew does the work",
+    body: "We schedule the trades in the right order, so nobody is waiting on anybody, and the work is backed by warranty.",
   },
 ];
 
+/** Who maintenance plans are for. */
+export const planAudiences: { title: string; body: string }[] = [
+  { title: "Homeowners", body: "Seasonal checks before small problems turn into big repairs." },
+  { title: "Rental owners", body: "Turnovers, repairs and inspections handled by one crew." },
+  { title: "Businesses", body: "Priority scheduling when something breaks, so the doors stay open." },
+];
+
+/**
+ * Towns named in the "Where we work" section. Left empty until the owner
+ * confirms where they take work; the list is hidden while empty.
+ * For example: ["Streamwood", "Bartlett", "Elgin", "Hoffman Estates", "Schaumburg"].
+ */
+export const serviceTowns: string[] = [];
+
 export const planInclusions = [
-  "Free initial consultation and property assessment",
+  "Free first consultation and property assessment",
   "Routine inspections",
   "Minor and major repairs",
   "Priority scheduling for urgent requests",

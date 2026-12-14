@@ -14,8 +14,8 @@ const Header = () => {
   const onEstimatePage = pathname === "/estimate";
 
   return (
-    <header className="border-b border-white/[0.08] bg-ground leading-[normal]">
-      <div className="container-site flex min-h-[88px] items-center justify-between gap-6">
+    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-ground/85 leading-[normal] backdrop-blur-md">
+      <div className="container-site flex min-h-[76px] items-center justify-between gap-6">
         <Link
           href="/"
           aria-label={`${business.name}, home`}
@@ -24,10 +24,10 @@ const Header = () => {
           <Image
             src="/images/logo/1stop-logo-dark.svg"
             alt={business.name}
-            width={111}
-            height={60}
+            width={96}
+            height={52}
             priority
-            className="block h-[60px] w-[111px]"
+            className="block h-[52px] w-[96px]"
           />
         </Link>
 
@@ -39,7 +39,7 @@ const Header = () => {
                 key={item.section}
                 section={item.section}
                 aria-current={current ? "true" : undefined}
-                className={`inline-flex min-h-[44px] items-center no-underline hover:text-white ${
+                className={`nav-link inline-flex min-h-[44px] items-center no-underline hover:text-white ${
                   current ? "text-ink" : "text-muted"
                 }`}
               >
