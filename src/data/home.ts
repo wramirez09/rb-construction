@@ -56,11 +56,22 @@ export const planAudiences: { title: string; body: string }[] = [
 ];
 
 /**
- * Towns named in the "Where we work" section. Left empty until the owner
- * confirms where they take work; the list is hidden while empty.
- * For example: ["Streamwood", "Bartlett", "Elgin", "Hoffman Estates", "Schaumburg"].
+ * Towns named in the "Where we work" section: Streamwood and its neighbours
+ * in the northwest suburbs. Edit to match where the owner takes work; the
+ * list is hidden if emptied.
  */
-export const serviceTowns: string[] = [];
+export const serviceTowns: string[] = [
+  "Streamwood",
+  "Bartlett",
+  "Hanover Park",
+  "Hoffman Estates",
+  "Schaumburg",
+  "Elgin",
+  "South Elgin",
+  "Carol Stream",
+  "Bloomingdale",
+  "Roselle",
+];
 
 export const planInclusions = [
   "Free first consultation and property assessment",

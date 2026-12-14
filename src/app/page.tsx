@@ -8,7 +8,7 @@ import { ServicesSection } from "@/components/Home/ServicesSection";
 import { CtaBand } from "@/components/Sections/CtaBand";
 import { FaqSection } from "@/components/Sections/FaqSection";
 import { ReviewsSection } from "@/components/Sections/ReviewsSection";
-import { homeFaq } from "@/data/home";
+import { homeFaq, serviceTowns } from "@/data/home";
 import { googleReviews } from "@/data/reviews";
 import { business, siteDescription, siteUrl } from "@/data/site";
 
@@ -37,7 +37,10 @@ const businessJsonLd = {
   },
   telephone: business.phone.international,
   email: business.email,
-  areaServed: "Greater Chicagoland area",
+  areaServed: [
+    ...serviceTowns.map((town) => ({ "@type": "City", name: `${town}, IL` })),
+    { "@type": "Place", name: "Greater Chicagoland area" },
+  ],
 };
 
 export default function HomePage() {
