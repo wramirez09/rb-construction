@@ -65,7 +65,8 @@ function PhoneLink() {
 }
 
 /**
- * Reads ?service= (pre-check a trade, from links like /estimate?service=painting)
+ * Reads ?service= (pre-check trades, from links like /estimate?service=painting
+ * or the home hero's list form, which can send several: ?service=a&service=b)
  * and ?status= (set by the API when the form was posted before JavaScript
  * loaded). Kept in its own Suspense boundary so the form itself stays in the
  * static HTML.
@@ -73,14 +74,14 @@ function PhoneLink() {
 function SearchParamsSync({
   onChange,
 }: {
-  onChange: (service: string | null, status: string | null) => void;
+  onChange: (services: string[], status: string | null) => void;
 }) {
   const searchParams = useSearchParams();
-  const service = searchParams.get("service");
+  const serviceKey = searchParams.getAll("service").join(",");
   const status = searchParams.get("status");
   useEffect(() => {
-    onChange(service, status);
-  }, [service, status, onChange]);
+    onChange(serviceKey ? serviceKey.split(",") : [], status);
+  }, [serviceKey, status, onChange]);
   return null;
 }
 
@@ -104,9 +105,10 @@ export default function EstimateForm({ servicePageLinks }: EstimateFormProps) {
   const photoInputRef = useRef<HTMLInputElement>(null);
   const confirmationHeadingRef = useRef<HTMLHeadingElement>(null);
 
-  const applySearchParams = useCallback((service: string | null, result: string | null) => {
-    if (isServiceValue(service)) {
-      setServices((current) => (current.includes(service) ? current : [...current, service]));
+  const applySearchParams = useCallback((requested: string[], result: string | null) => {
+    const valid = requested.filter(isServiceValue);
+    if (valid.length > 0) {
+      setServices((current) => [...current, ...valid.filter((v) => !current.includes(v))]);
     }
     if (result === "sent") setStatus("sent");
     if (result === "error") setStatus("error");

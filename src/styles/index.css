@@ -8,6 +8,43 @@
 /* -------------------------------------------------------------------------- */
 
 @layer base {
+  :root {
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Scroll reveals (see RevealObserver). Hidden only when the `motion` class
+     is set, so content shows with JavaScript off or reduced motion on. */
+  .motion [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 700ms var(--ease-out),
+      transform 700ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  .motion [data-reveal="clip"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 900ms var(--ease-out);
+  }
+  .motion [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0);
+  }
+  /* If the observer never starts (script error), show everything after 3s. */
+  .motion:not(.reveal-ready) [data-reveal] {
+    animation: reveal-failsafe 0s 3s forwards;
+  }
+  @keyframes reveal-failsafe {
+    to {
+      opacity: 1;
+      transform: none;
+      clip-path: inset(0);
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
@@ -58,6 +95,97 @@
     @apply m-0 font-display text-h2 font-bold text-ink text-balance;
   }
 
+  /* Signage-style condensed display type (Archivo's width axis). */
+  .condensed {
+    font-variation-settings: "wdth" 72;
+  }
+
+  /* Small mono label, like a field on a work order. */
+  .label {
+    @apply m-0 font-mono text-label font-medium uppercase;
+  }
+
+  /* Light sections. Focus ring switches to brick red for contrast on paper. */
+  .paper {
+    @apply bg-paper text-soot;
+  }
+  .paper :focus-visible {
+    outline-color: theme("colors.brick");
+  }
+
+  /* Nav links: an underline draws in from the left on hover and focus. */
+  .nav-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 calc(100% - 8px);
+    background-size: 0% 1.5px;
+    transition:
+      background-size 300ms var(--ease-out),
+      color 150ms ease;
+  }
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-link[aria-current] {
+    background-size: 100% 1.5px;
+  }
+
+  /* Service bento: photo scales inside its clipped frame on hover. */
+  .bento-cell img {
+    transition: transform 700ms var(--ease-out);
+  }
+  .bento-cell:hover img,
+  .bento-cell:focus-visible img {
+    transform: scale(1.045);
+  }
+  .bento-cell {
+    transition:
+      box-shadow 300ms var(--ease-out),
+      border-color 300ms var(--ease-out);
+  }
+  .bento-cell:hover {
+    border-color: rgb(242 107 99 / 0.55);
+    box-shadow: 0 0 0 1px rgb(242 107 99 / 0.25), 0 24px 60px -30px rgb(210 27 27 / 0.6);
+  }
+
+  /* Hero trade list: checkbox chips that build the estimate request. */
+  .pick {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 10px;
+    font-size: 15px;
+    color: theme("colors.ink");
+    cursor: pointer;
+    transition:
+      border-color 150ms ease,
+      background-color 150ms ease;
+  }
+  .pick:hover {
+    border-color: rgb(255 255 255 / 0.34);
+  }
+  .pick:has(input:checked) {
+    border-color: theme("colors.brand.DEFAULT");
+    background-color: rgb(210 27 27 / 0.16);
+  }
+  .pick:has(input:focus-visible) {
+    outline: 2px solid theme("colors.accent");
+    outline-offset: 2px;
+  }
+  .pick input {
+    accent-color: theme("colors.brand.DEFAULT");
+    width: 16px;
+    height: 16px;
+    margin: 0;
+  }
+
+  .magnetic {
+    transition: transform 400ms var(--ease-out);
+    will-change: transform;
+  }
+
   .icon-tile {
     @apply flex flex-none items-center justify-center border border-brand/40 bg-brand/[0.12];
   }
@@ -104,20 +232,6 @@
   /* The accent focus ring is hard to see on the red CTA band; use white there. */
   .cta-band :focus-visible {
     outline-color: #ffffff;
-  }
-
-  /* Home hero: two-layer scrim over the workshop photo. */
-  .hero-scrim {
-    background:
-      linear-gradient(0deg, rgb(14 16 19 / 0.92) 0%, rgb(14 16 19 / 0) 34%),
-      linear-gradient(
-        90deg,
-        #0e1013 0%,
-        #0e1013 36%,
-        rgb(14 16 19 / 0.8) 50%,
-        rgb(14 16 19 / 0.2) 80%,
-        rgb(14 16 19 / 0.35) 100%
-      );
   }
 
   /* Estimate form controls */
@@ -205,16 +319,6 @@
     }
     .mnav {
       display: block !important;
-    }
-  }
-  @media (max-width: 760px) {
-    .hero-img {
-      position: relative !important;
-      width: 100% !important;
-      height: 260px !important;
-    }
-    .hero-scrim {
-      display: none !important;
     }
   }
   @media (max-width: 640px) {

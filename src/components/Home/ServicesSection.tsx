@@ -1,44 +1,107 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/UI/Icon";
-import { SectionIntro } from "@/components/UI/SectionIntro";
-import { tradeHref } from "@/data/services";
-import { trades } from "@/data/site";
+import { defaultServiceHeroImage, getServicePage, tradeHref } from "@/data/services";
+import { getTrade, type TradeSlug } from "@/data/site";
+
+/**
+ * Bento of the nine trades, each on its own photo. Cell sizes vary on
+ * purpose: remodeling (the biggest jobs) leads, power washing closes as a
+ * wide exterior band. Grid placement only applies from 1024px; below that it
+ * is two columns, then one.
+ */
+const layout: { slug: TradeSlug; cell: string }[] = [
+  { slug: "remodel", cell: "lg:col-span-6 lg:row-span-2 min-h-[340px] lg:min-h-[560px]" },
+  { slug: "carpentry", cell: "lg:col-span-3" },
+  { slug: "painting", cell: "lg:col-span-3" },
+  { slug: "drywall", cell: "lg:col-span-3" },
+  { slug: "tiling", cell: "lg:col-span-3" },
+  { slug: "electrical", cell: "lg:col-span-4" },
+  { slug: "hvac", cell: "lg:col-span-4" },
+  { slug: "flooring", cell: "lg:col-span-4" },
+  { slug: "power-washing", cell: "sm:col-span-2 lg:col-span-12 lg:min-h-[220px]" },
+];
 
 export function ServicesSection() {
   return (
-    <section id="services" aria-labelledby="services-h">
-      <div className="container-site flex flex-col gap-14 py-section">
-        <SectionIntro
-          eyebrow="Services"
-          title="Every trade your property needs."
-          titleId="services-h"
-          aside="From a single repair to a full remodel, our crew covers it, so you're not juggling contractors."
-        />
-        <ul className="m-0 grid list-none grid-cols-1 gap-px md:grid-cols-2 md:[&>li:last-child:nth-child(odd)]:col-span-2 xl:grid-cols-3 xl:[&>li:last-child:nth-child(odd)]:col-span-1 overflow-hidden rounded-[18px] border border-white/[0.08] bg-white/[0.08] p-0">
-          {trades.map((trade) => (
-            <li key={trade.slug} className="flex">
-              <Link
-                href={tradeHref(trade.slug)}
-                className="group flex flex-1 flex-col gap-4 bg-ground p-8 text-ink no-underline transition-[background-color] duration-150 ease-[ease] hover:bg-band"
+    <section id="services" aria-labelledby="services-h" className="bg-ground">
+      <div className="container-site flex flex-col gap-12 py-section">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+          <div className="flex max-w-[680px] flex-col gap-5">
+            <p className="label text-accent" data-reveal>
+              Services · 9 trades
+            </p>
+            <h2
+              id="services-h"
+              className="condensed m-0 font-display text-display-2 font-extrabold uppercase text-ink text-balance"
+              data-reveal
+            >
+              Every trade your property needs. One crew.
+            </h2>
+          </div>
+          <p className="m-0 max-w-[400px] text-body text-muted" data-reveal>
+            From a single repair to a full remodel, our crew covers it, so you&apos;re not
+            juggling contractors. Pick a trade to see what we handle.
+          </p>
+        </div>
+
+        <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 lg:grid-cols-12">
+          {layout.map(({ slug, cell }, index) => {
+            const trade = getTrade(slug);
+            const image = getServicePage(slug)?.heroImage ?? defaultServiceHeroImage;
+            const big = index === 0;
+            const wide = slug === "power-washing";
+            return (
+              <li
+                key={slug}
+                className={`flex min-h-[220px] sm:min-h-[260px] ${cell}`}
+                data-reveal
+                style={{ "--i": index % 4 } as React.CSSProperties}
               >
-                <div className="flex items-center justify-between">
-                  <span className="icon-tile h-12 w-12 rounded-xl">
-                    <Icon name={trade.icon} size={22} className="text-accent" />
-                  </span>
-                  <Icon
-                    name="arrowRight"
-                    size={20}
-                    strokeWidth={2}
-                    className="text-faint transition-[transform,color] duration-150 ease-[ease] group-hover:translate-x-[3px] group-hover:text-accent"
+                <Link
+                  href={tradeHref(slug)}
+                  className="bento-cell group relative flex flex-1 flex-col justify-end overflow-hidden rounded-[18px] border border-white/10 p-6 text-ink no-underline"
+                >
+                  <Image
+                    src={image.src}
+                    alt=""
+                    width={image.width}
+                    height={image.height}
+                    sizes={big ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw"}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover"
+                    style={{ objectPosition: wide ? "50% 55%" : image.objectPosition }}
                   />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <h3 className="m-0 text-[19px] font-semibold leading-[1.3] text-ink">{trade.name}</h3>
-                  <span className="text-[15px] leading-[1.6] text-muted">{trade.summary}</span>
-                </div>
-              </Link>
-            </li>
-          ))}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 ${
+                      wide
+                        ? "bg-gradient-to-r from-ground via-ground/80 to-ground/10"
+                        : "bg-gradient-to-t from-ground via-ground/70 to-ground/10"
+                    }`}
+                  />
+                  <span className="relative flex items-end justify-between gap-4">
+                    <span className="flex flex-col gap-2">
+                      <span className="label text-accent">{String(index + 1).padStart(2, "0")}</span>
+                      <span
+                        className={`condensed font-display font-bold uppercase leading-[0.95] ${
+                          big ? "text-[clamp(34px,4vw,56px)]" : "text-[28px]"
+                        }`}
+                      >
+                        {trade.name}
+                      </span>
+                      <span className="max-w-[44ch] text-[15px] leading-[1.55] text-trade">
+                        {trade.summary}
+                      </span>
+                    </span>
+                    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full border border-white/25 transition-colors duration-300 group-hover:border-brand group-hover:bg-brand">
+                      <Icon name="arrowRight" size={18} strokeWidth={2} />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

@@ -6,12 +6,16 @@ const cardClass =
   "rounded-[18px] border border-white/[0.08] bg-card p-8";
 
 /**
- * "What customers say". Renders nothing until there is a Google rating or at
- * least one real review in src/data/reviews.ts.
+ * "What customers say". In production it renders nothing until there is a
+ * Google rating or at least one real review in src/data/reviews.ts. In
+ * development it shows labelled placeholder slots, so the layout can be
+ * reviewed before the real reviews arrive.
  */
 export function ReviewsSection({ data }: { data: GoogleReviews }) {
   const hasRating = typeof data.rating === "number" && typeof data.count === "number";
-  if (!hasRating && data.reviews.length === 0) return null;
+  if (!hasRating && data.reviews.length === 0) {
+    return process.env.NODE_ENV === "production" ? null : <ReviewsPlaceholder />;
+  }
 
   return (
     <section
@@ -64,6 +68,26 @@ export function ReviewsSection({ data }: { data: GoogleReviews }) {
               </figcaption>
             </figure>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Development-only stand-in. Never shown on the live site. */
+function ReviewsPlaceholder() {
+  return (
+    <section aria-label="Reviews placeholder" className="border-y border-dashed border-accent/40 bg-band">
+      <div className="container-site flex flex-col gap-8 py-section">
+        <p className="label text-accent">Reviews · placeholder, hidden in production</p>
+        <div className="grid gap-5 md:grid-cols-3">
+          {["[GOOGLE RATING + REVIEW COUNT — from Google Business Profile]", "[REAL REVIEW — pull from Google Business Profile]", "[REAL REVIEW — pull from Google Business Profile]"].map(
+            (text, i) => (
+              <div key={i} className={`${cardClass} border-dashed font-mono text-sm text-muted`}>
+                {text}
+              </div>
+            ),
+          )}
         </div>
       </div>
     </section>

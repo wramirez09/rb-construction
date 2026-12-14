@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { AboutSection } from "@/components/Home/AboutSection";
+import { AreaSection } from "@/components/Home/AreaSection";
 import { HomeHero } from "@/components/Home/HomeHero";
 import { PlansSection } from "@/components/Home/PlansSection";
+import { ProblemSection } from "@/components/Home/ProblemSection";
+import { ProcessSection } from "@/components/Home/ProcessSection";
 import { ServicesSection } from "@/components/Home/ServicesSection";
-import { WhySection } from "@/components/Home/WhySection";
 import { CtaBand } from "@/components/Sections/CtaBand";
 import { FaqSection } from "@/components/Sections/FaqSection";
 import { ReviewsSection } from "@/components/Sections/ReviewsSection";
@@ -49,16 +50,18 @@ export default function HomePage() {
         }}
       />
       <main className="flex flex-col leading-[normal]">
+        {/* Hook → problem → solution → process → proof → CTA. */}
         <HomeHero />
-        <WhySection />
+        <ProblemSection />
         <ServicesSection />
+        <ProcessSection />
         <PlansSection />
-        <AboutSection />
+        <AreaSection />
         <ReviewsSection data={googleReviews} />
         <FaqSection eyebrow="FAQ" items={homeFaq} />
         <CtaBand
-          title="Tell us what needs doing."
-          body="Get a free estimate and a plan built around your property. No obligation, no surprises."
+          title="Send us the list."
+          body="One visit, one written quote for everything on it, and no obligation. Call now or send the form and we'll set up a time to look."
         />
       </main>
     </>

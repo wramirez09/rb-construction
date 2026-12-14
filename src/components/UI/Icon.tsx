@@ -41,6 +41,12 @@ const icons = {
     </>
   ),
   check: <path d="M20 6L9 17l-5-5" />,
+  x: (
+    <>
+      <path d="M18 6L6 18" />
+      <path d="M6 6l12 12" />
+    </>
+  ),
   chevronDown: <path d="M6 9l6 6 6-6" />,
   clock: (
     <>
