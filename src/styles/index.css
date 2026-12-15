@@ -33,8 +33,37 @@
     transform: none;
     clip-path: inset(0);
   }
+  /* First-screen reveals ("load", "clip-load") run as plain CSS animations
+     from the first paint, so the hero never waits for JavaScript to show. */
+  .motion [data-reveal="load"] {
+    animation: reveal-load 700ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  .motion [data-reveal="clip-load"] {
+    opacity: 1;
+    transform: none;
+    animation: reveal-clip-load 900ms var(--ease-out) 150ms both;
+  }
+  @keyframes reveal-load {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes reveal-clip-load {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
   /* If the observer never starts (script error), show everything after 3s. */
-  .motion:not(.reveal-ready) [data-reveal] {
+  .motion:not(.reveal-ready) [data-reveal]:not([data-reveal$="load"]) {
     animation: reveal-failsafe 0s 3s forwards;
   }
   @keyframes reveal-failsafe {
