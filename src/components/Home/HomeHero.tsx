@@ -16,10 +16,10 @@ export function HomeHero() {
     <section aria-labelledby="hero-h" className="relative overflow-hidden bg-ground">
       <div className="container-site pt-[clamp(40px,6vw,88px)]">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 border-b border-white/10 pb-5">
-          <p className="label text-accent" data-reveal>
+          <p className="label text-accent" data-reveal="load">
             Construction &amp; property maintenance
           </p>
-          <p className="label text-faint" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+          <p className="label text-faint" data-reveal="load" style={{ "--i": 1 } as React.CSSProperties}>
             {business.address.city}, {business.address.region} · Greater Chicagoland
           </p>
         </div>
@@ -27,13 +27,13 @@ export function HomeHero() {
         <h1
           id="hero-h"
           className="condensed m-0 mt-[clamp(24px,3vw,40px)] max-w-[17ch] font-display text-mega font-extrabold uppercase text-ink"
-          data-reveal
+          data-reveal="load"
         >
           One crew for the whole <span className="text-brand">fix‑it list.</span>
         </h1>
 
         <div className="mt-[clamp(28px,3.5vw,48px)] grid gap-x-12 gap-y-8 lg:grid-cols-12">
-          <div className="flex flex-col gap-7 lg:col-span-6" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+          <div className="flex flex-col gap-7 lg:col-span-6" data-reveal="load" style={{ "--i": 1 } as React.CSSProperties}>
             <p className="m-0 max-w-[54ch] text-lead text-muted">
               Drywall to HVAC, a leaky shower to a full kitchen. Tell us what&apos;s on your list,
               we walk the property, and you get one written quote before any work starts. For
@@ -64,7 +64,7 @@ export function HomeHero() {
               <div
                 key={fact.label}
                 className="flex flex-col-reverse gap-1.5 bg-ground px-4 py-4"
-                data-reveal
+                data-reveal="load"
                 style={{ "--i": i + 2 } as React.CSSProperties}
               >
                 <dt className="text-[13px] leading-[1.35] text-muted">{fact.label}</dt>
@@ -79,7 +79,7 @@ export function HomeHero() {
 
       <div className="container-site pb-[clamp(56px,7vw,104px)] pt-[clamp(36px,4vw,56px)]">
         <div className="grid gap-5 lg:grid-cols-12">
-          <div className="relative order-2 min-h-[240px] overflow-hidden rounded-[20px] lg:order-1 lg:col-span-7" data-reveal="clip">
+          <div className="relative order-2 min-h-[240px] overflow-hidden rounded-[20px] lg:order-1 lg:col-span-7" data-reveal="clip-load">
             <div data-parallax="0.12" className="absolute inset-x-0 -inset-y-[12%]">
               <Image
                 src="/images/home/workshop-hero.jpg"
@@ -105,7 +105,7 @@ export function HomeHero() {
             method="get"
             aria-labelledby="ticket-h"
             className="order-1 flex flex-col gap-5 rounded-[20px] border border-white/10 bg-band p-[clamp(22px,2.6vw,32px)] lg:order-2 lg:col-span-5"
-            data-reveal
+            data-reveal="load"
             style={{ "--i": 1 } as React.CSSProperties}
           >
             <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-white/15 pb-4">

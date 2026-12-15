@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { MobileActionBar } from "@/components/Header/MobileActionBar";
@@ -9,20 +10,24 @@ import { business, siteDescription, siteUrl } from "@/data/site";
 import { homeTitle, pageMeta } from "@/lib/seo";
 import "../styles/index.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Inter and Archivo are self-hosted Google Fonts (SIL Open Font License),
+// cut down to the Latin set and the weight and width range the site uses, so
+// the two preloaded files are 78 KB instead of 138 KB. See src/fonts/README.md.
+const inter = localFont({
+  src: "../fonts/inter-latin-400-700.woff2",
+  weight: "400 700",
   display: "swap",
   variable: "--font-inter",
 });
 
 // Display face. Variable, with the width axis: the home page sets it condensed
 // (wdth 72) for signage-style headlines; other headings use the normal width.
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
+const archivo = localFont({
+  src: "../fonts/archivo-latin-600-800-wdth72-100.woff2",
+  weight: "600 800",
   display: "swap",
   variable: "--font-archivo",
+  declarations: [{ prop: "font-stretch", value: "72% 100%" }],
 });
 
 // Labels and numbers, in the style of a work order.
