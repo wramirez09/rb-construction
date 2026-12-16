@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -30,10 +29,14 @@ const archivo = localFont({
   declarations: [{ prop: "font-stretch", value: "72% 100%" }],
 });
 
-// Labels and numbers, in the style of a work order.
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+// Labels and numbers, in the style of a work order. Self-hosted too: loading
+// it from Google at build time failed the Dec 15 Cloudflare build, so no font
+// is fetched during the build any more.
+const mono = localFont({
+  src: [
+    { path: "../fonts/jetbrains-mono-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/jetbrains-mono-latin-500.woff2", weight: "500", style: "normal" },
+  ],
   display: "swap",
   variable: "--font-mono",
   preload: false,

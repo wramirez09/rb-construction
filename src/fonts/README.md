@@ -1,12 +1,15 @@
 # Self-hosted fonts
 
-Both are Google Fonts under the SIL Open Font License 1.1. They are trimmed to
-what the site uses, which makes the files that load first much smaller.
+All three are Google Fonts under the SIL Open Font License 1.1 (license texts
+alongside). They are trimmed to what the site uses, which makes the files that
+load first much smaller. Keeping them here also means the build never fetches
+a font from Google, which failed a Cloudflare build on Dec 15, 2026.
 
 | File | Family | Kept |
 |---|---|---|
 | `inter-latin-400-700.woff2` | Inter | Latin, weight 400–700 |
 | `archivo-latin-600-800-wdth72-100.woff2` | Archivo | Latin, weight 600–800, width 72–100 |
+| `jetbrains-mono-latin-400.woff2`, `jetbrains-mono-latin-500.woff2` | JetBrains Mono | Latin, weights 400 and 500 (from `@fontsource/jetbrains-mono` 5.3.1, the same files Google Fonts serves) |
 
 The site uses Archivo at width 72 for condensed headlines and at width 100 for
 other headings. If a page needs a weight or width outside these ranges,
