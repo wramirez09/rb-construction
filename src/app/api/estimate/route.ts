@@ -27,7 +27,8 @@ export const runtime = "edge";
  *
  * Environment variables (set in Cloudflare Pages, never committed):
  *   RESEND_API_KEY       Resend API key
- *   ESTIMATE_TO_EMAIL    where requests go; comma-separate several addresses
+ *   ESTIMATE_TO_EMAIL    optional; where requests go (comma-separate several).
+ *                        Defaults to business.email in src/data/site.ts.
  *   ESTIMATE_FROM_EMAIL  sender on a domain verified in Resend,
  *                        e.g. "1 Stop Website <estimates@yourdomain.com>"
  *
@@ -84,11 +85,12 @@ export async function POST(request: Request) {
   };
 
   const apiKey = process.env.RESEND_API_KEY;
-  const toList = process.env.ESTIMATE_TO_EMAIL;
+  // Requests go to the business inbox unless ESTIMATE_TO_EMAIL overrides it.
+  const toList = process.env.ESTIMATE_TO_EMAIL?.trim() || business.email;
   const from = process.env.ESTIMATE_FROM_EMAIL;
-  if (!apiKey || !toList || !from) {
+  if (!apiKey || !from) {
     console.error(
-      "Estimate form: RESEND_API_KEY, ESTIMATE_TO_EMAIL and ESTIMATE_FROM_EMAIL must all be set.",
+      "Estimate form: RESEND_API_KEY and ESTIMATE_FROM_EMAIL must both be set.",
     );
     return respond(503, { ok: false, error: "not_configured" });
   }
