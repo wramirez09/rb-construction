@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import { MobileActionBar } from "@/components/Header/MobileActionBar";
 import { ParallaxObserver } from "@/components/UI/ParallaxObserver";
 import { RevealObserver } from "@/components/UI/RevealObserver";
-import { business, siteDescription, siteUrl } from "@/data/site";
+import { business, geoMeta, siteDescription, siteUrl } from "@/data/site";
 import { homeTitle, pageMeta } from "@/lib/seo";
 import "../styles/index.css";
 
@@ -58,6 +58,8 @@ export const metadata: Metadata = {
     template: `%s | ${business.name}`,
   },
   description: siteDescription,
+  // geo.region / geo.placename on every page (pages don't set `other`).
+  other: geoMeta,
   // Fallback share tags for pages without their own (such as the 404). No
   // canonical here: each page sets its own.
   openGraph: fallbackMeta.openGraph,
