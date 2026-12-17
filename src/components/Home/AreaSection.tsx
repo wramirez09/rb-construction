@@ -59,8 +59,8 @@ export function AreaSection() {
           </h2>
           <p className="m-0 max-w-[56ch] text-lead text-muted" data-reveal>
             From our base in Wauconda, we build, repair and maintain homes,
-            rental properties and businesses across the greater Chicagoland
-            area. {business.yearsOfExperience} years in the trades means
+            rental properties and businesses across Cook, Lake and McHenry
+            counties. {business.yearsOfExperience} years in the trades means
             we&apos;ve seen most problems before, and you know what the fix
             costs before we start.
           </p>

@@ -8,7 +8,12 @@ export const business = {
   // No "Inc." or "LLC" until the owner confirms the legal name.
   name: "1 Stop Property Maintenance",
   tagline: "Building strong foundations, maintaining excellence.",
-  serviceArea: "Serving the greater Chicagoland area",
+  serviceArea: "Serving Cook, Lake & McHenry counties, IL",
+  /**
+   * Illinois counties the business takes work in. Used in the JSON-LD
+   * `areaServed`, the geo meta tags and the visible service-area copy.
+   */
+  serviceCounties: ["Cook County", "Lake County", "McHenry County"],
   phone: {
     display: "224 500 4842",
     href: "tel:+12245004842",
@@ -49,9 +54,20 @@ export const baseOpenGraph = {
   locale: "en_US",
 } as const;
 
-/** Default meta description (the home hero lead). */
+/** Default meta description. */
 export const siteDescription =
-  "Construction, repairs and ongoing maintenance for homes, rental properties and businesses. Ten trades, one team, and a free estimate before any work begins.";
+  "Construction, repairs and maintenance for homes, rentals and businesses in Cook, Lake and McHenry counties, IL. Ten trades, one team, free estimates.";
+
+/**
+ * Geo meta tags for the business's home town, on every page. Search engines
+ * mostly rely on the JSON-LD and a Google Business Profile for local results;
+ * these tags are a small extra signal some engines and directories read.
+ * No geo.position: add the office's coordinates once the street address is set.
+ */
+export const geoMeta = {
+  "geo.region": `US-${business.address.region}`,
+  "geo.placename": `${business.address.city}, ${business.address.region}`,
+};
 
 /** Sections of the home page that the main navigation points to. */
 export type SectionId = "services" | "plans" | "about" | "faq" | "contact";

@@ -8,9 +8,10 @@ import { ServicesSection } from "@/components/Home/ServicesSection";
 import { CtaBand } from "@/components/Sections/CtaBand";
 import { FaqSection } from "@/components/Sections/FaqSection";
 import { ReviewsSection } from "@/components/Sections/ReviewsSection";
-import { homeFaq, serviceTowns } from "@/data/home";
+import { homeFaq } from "@/data/home";
 import { googleReviews } from "@/data/reviews";
-import { business, siteDescription, siteUrl } from "@/data/site";
+import { business, siteDescription } from "@/data/site";
+import { businessJsonLd, jsonLdHtml } from "@/lib/jsonLd";
 import { homeTitle, pageMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -25,38 +26,12 @@ export const metadata: Metadata = {
   }),
 };
 
-// Known facts only: no hours or ratings until the owner confirms them.
-const businessJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  name: business.name,
-  url: `${siteUrl}/`,
-  // The client's own logo (dark mark on transparent), which reads on white.
-  logo: `${siteUrl}/images/header/stop-logo.png`,
-  address: {
-    "@type": "PostalAddress",
-    ...(business.address.street ? { streetAddress: business.address.street } : {}),
-    addressLocality: business.address.city,
-    addressRegion: business.address.region,
-    postalCode: business.address.postalCode,
-    addressCountry: business.address.country,
-  },
-  telephone: business.phone.international,
-  email: business.email,
-  areaServed: [
-    ...serviceTowns.map((town) => ({ "@type": "City", name: `${town}, IL` })),
-    { "@type": "Place", name: "Greater Chicagoland area" },
-  ],
-};
-
 export default function HomePage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c"),
-        }}
+        dangerouslySetInnerHTML={jsonLdHtml(businessJsonLd)}
       />
       <main className="flex flex-col leading-[normal]">
         {/* Hook → problem → solution → process → proof → CTA. */}

@@ -15,6 +15,7 @@ import {
   servicePages,
 } from "@/data/services";
 import { business, getTrade, siteUrl } from "@/data/site";
+import { areaServed, businessId, jsonLdHtml } from "@/lib/jsonLd";
 import { pageMeta } from "@/lib/seo";
 
 type Props = { params: { slug: string } };
@@ -61,6 +62,26 @@ function breadcrumbJsonLd(slug: Parameters<typeof getTrade>[0]) {
   };
 }
 
+/** The trade as a schema.org Service, offered by the business in its service area. */
+function serviceJsonLd(slug: Parameters<typeof getTrade>[0], description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: getTrade(slug).name,
+    serviceType: getTrade(slug).name,
+    description,
+    url: `${siteUrl}/services/${slug}`,
+    provider: {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": businessId,
+      name: business.name,
+      telephone: business.phone.international,
+      url: `${siteUrl}/`,
+    },
+    areaServed,
+  };
+}
+
 export default function ServicePageRoute({ params }: Props) {
   const service = getServicePage(params.slug);
   if (!service) notFound();
@@ -69,9 +90,13 @@ export default function ServicePageRoute({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbJsonLd(service.slug)).replace(/</g, "\\u003c"),
-        }}
+        dangerouslySetInnerHTML={jsonLdHtml(breadcrumbJsonLd(service.slug))}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLdHtml(
+          serviceJsonLd(service.slug, service.metaDescription ?? service.lead),
+        )}
       />
       <main className="flex flex-col leading-[normal]">
         <ServiceHero service={service} />

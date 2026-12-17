@@ -75,7 +75,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Drywall repair in Wauconda, IL",
     eyebrow: "Drywall · Greater Chicagoland",
     title: "Drywall repair & installation, finished paint-ready.",
-    lead: "From a doorknob hole to a finished basement, our crew hangs, tapes and finishes drywall that's ready for paint. Serving Wauconda and the greater Chicagoland area.",
+    lead: "From a doorknob hole to a finished basement, our crew hangs, tapes and finishes drywall that's ready for paint. Serving Cook, Lake and McHenry counties from Wauconda.",
     heroImage: {
       src: "/images/services/drywall-hero.jpg",
       alt: "Crew member sanding a ceiling from a ladder on a renovation job",
@@ -174,7 +174,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Bath & kitchen remodeling, Wauconda IL",
     eyebrow: "Bathroom & kitchen remodeling · Greater Chicagoland",
     title: "Bathroom & kitchen remodeling, planned and built start to finish.",
-    lead: "From a few updates to a full remodel, one crew plans and builds your bathroom or kitchen start to finish. Serving Wauconda and the greater Chicagoland area.",
+    lead: "From a few updates to a full remodel, one crew plans and builds your bathroom or kitchen start to finish. Serving Cook, Lake and McHenry counties from Wauconda.",
     // Photo: https://unsplash.com/photos/fio8T7t4AY8 (Unsplash License)
     heroImage: {
       src: "/images/services/remodel-hero.jpg",
@@ -274,7 +274,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Carpentry in Wauconda, IL",
     eyebrow: "Carpentry · Greater Chicagoland",
     title: "Carpentry and trim work, measured and fitted right.",
-    lead: "From a sticking door to new trim and framing, our crew measures carefully and fits every piece right. Serving Wauconda and the greater Chicagoland area.",
+    lead: "From a sticking door to new trim and framing, our crew measures carefully and fits every piece right. Serving Cook, Lake and McHenry counties from Wauconda.",
     // Photo: https://unsplash.com/photos/GfYA6q5ESLI (Unsplash License)
     heroImage: {
       src: "/images/services/carpentry-hero.jpg",
@@ -374,7 +374,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Electrical repairs in Wauconda, IL",
     eyebrow: "Electrical · Greater Chicagoland",
     title: "Fixtures, outlets and electrical repairs, handled by one team.",
-    lead: "From an outlet that quit to new light fixtures, we handle everyday electrical repairs around the property. Serving Wauconda and the greater Chicagoland area.",
+    lead: "From an outlet that quit to new light fixtures, we handle everyday electrical repairs around the property. Serving Cook, Lake and McHenry counties from Wauconda.",
     // Photo: https://unsplash.com/photos/U3GiK1u5j24 (Unsplash License)
     heroImage: {
       src: "/images/services/electrical-hero.jpg",
@@ -474,7 +474,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Flooring installation in Wauconda, IL",
     eyebrow: "Flooring · Greater Chicagoland",
     title: "Flooring installation & repair, with clean edges and transitions.",
-    lead: "From a damaged plank to new floors throughout, our crew installs and repairs hardwood, laminate, vinyl and tile. Serving Wauconda and the greater Chicagoland area.",
+    lead: "From a damaged plank to new floors throughout, our crew installs and repairs hardwood, laminate, vinyl and tile. Serving Cook, Lake and McHenry counties from Wauconda.",
     // Photo: https://unsplash.com/photos/otPR5svgvHw (Unsplash License)
     heroImage: {
       src: "/images/services/flooring-hero.jpg",
@@ -574,7 +574,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "HVAC repair in Wauconda, IL",
     eyebrow: "HVAC · Greater Chicagoland",
     title: "HVAC servicing & repairs, plus seasonal checks before the weather turns.",
-    lead: "From a furnace that won't keep up to routine seasonal checks, we service and repair heating and cooling. Serving Wauconda and the greater Chicagoland area.",
+    lead: "From a furnace that won't keep up to routine seasonal checks, we service and repair heating and cooling. Serving Cook, Lake and McHenry counties from Wauconda.",
     // Photo: https://unsplash.com/photos/gSvCiyLnCeU (Unsplash License)
     heroImage: {
       src: "/images/services/hvac-hero.jpg",
@@ -674,7 +674,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Painting in Wauconda, IL",
     eyebrow: "Painting · Greater Chicagoland",
     title: "Interior & exterior painting, with the prep done properly.",
-    lead: "From one room to a whole building inside and out, our crew preps, primes and paints for a clean finish. Serving Wauconda and the greater Chicagoland area.",
+    lead: "From one room to a whole building inside and out, our crew preps, primes and paints for a clean finish. Serving Cook, Lake and McHenry counties from Wauconda.",
     // Photo: https://unsplash.com/photos/Cl-OpYWFFm0 (Unsplash License)
     heroImage: {
       src: "/images/services/painting-hero.jpg",
@@ -773,7 +773,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Power washing in Wauconda, IL",
     eyebrow: "Power washing · Greater Chicagoland",
     title: "Power washing for siding, decks and driveways, cleaned back to bright.",
-    lead: "From a stained walkway to a whole house of siding, our crew power washes outdoor surfaces back to bright. Serving Wauconda and the greater Chicagoland area.",
+    lead: "From a stained walkway to a whole house of siding, our crew power washes outdoor surfaces back to bright. Serving Cook, Lake and McHenry counties from Wauconda.",
     // Photo: https://unsplash.com/photos/wPBLuCOLNDg (Unsplash License)
     heroImage: {
       src: "/images/services/power-washing-hero.jpg",
@@ -872,7 +872,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Tile installation in Wauconda, IL",
     eyebrow: "Tiling · Greater Chicagoland",
     title: "Tile installation & repair, laid out and finished clean.",
-    lead: "From a kitchen backsplash to a full shower, our crew lays out, sets and grouts tile for a clean, even finish. Serving Wauconda and the greater Chicagoland area.",
+    lead: "From a kitchen backsplash to a full shower, our crew lays out, sets and grouts tile for a clean, even finish. Serving Cook, Lake and McHenry counties from Wauconda.",
     // Photo: https://unsplash.com/photos/ds3h6pJye7Q (Unsplash License)
     heroImage: {
       src: "/images/services/tiling-hero.jpg",
@@ -971,7 +971,7 @@ export const servicePages: ServicePage[] = [
     metaTitle: "Plumbing repairs in Wauconda, IL",
     eyebrow: "Plumbing · Greater Chicagoland",
     title: "Plumbing repairs, from a dripping faucet to a new water heater.",
-    lead: "From a leak under the sink to fixtures for a remodel, we repair and replace plumbing around the property. Serving Wauconda and the greater Chicagoland area.",
+    lead: "From a leak under the sink to fixtures for a remodel, we repair and replace plumbing around the property. Serving Cook, Lake and McHenry counties from Wauconda.",
     // No plumbing photo yet: uses the default workshop photo until one is added.
     handles: {
       title: "Every plumbing job, from a slow drain to a new fixture.",
