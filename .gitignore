@@ -3,3 +3,7 @@ node_modules
 .env*.local
 # @cloudflare/next-on-pages build output
 .vercel
+# environment files (secrets)
+.env
+# Next.js build output
+.next
