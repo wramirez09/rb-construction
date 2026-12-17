@@ -54,10 +54,10 @@ key as a secret. Never commit them; for local testing put them in
 | Variable | Value |
 |---|---|
 | `RESEND_API_KEY` | API key from [Resend](https://resend.com) |
-| `ESTIMATE_TO_EMAIL` | Where estimate requests go, e.g. `sales@1stoppropertymaintenance.com`. Separate several addresses with commas. |
-| `ESTIMATE_FROM_EMAIL` | Sender on a domain verified in Resend, e.g. `1 Stop Website <estimates@1stoppropertymaintenance.com>` |
+| `ESTIMATE_TO_EMAIL` | Optional. Where estimate requests go. Defaults to the business email in `src/data/site.ts` (`info@call1stop.com`). Separate several addresses with commas. |
+| `ESTIMATE_FROM_EMAIL` | Sender on a domain verified in Resend, e.g. `1 Stop Website <estimates@call1stop.com>` |
 
-If any of them is missing, `POST /api/estimate` responds `503` and the form
+If `RESEND_API_KEY` or `ESTIMATE_FROM_EMAIL` is missing, `POST /api/estimate` responds `503` and the form
 asks the visitor to call instead. The API only reports success after Resend
 accepts the email; any other outcome keeps the visitor's answers on screen and
 shows the phone number.

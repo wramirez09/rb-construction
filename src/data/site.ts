@@ -14,7 +14,7 @@ export const business = {
     href: "tel:+12245004842",
     international: "+1-224-500-4842",
   },
-  email: "sales@1stoppropertymaintenance.com",
+  email: "info@call1stop.com",
   address: {
     /**
      * Street line of the Wauconda office. Empty until the owner confirms it;
