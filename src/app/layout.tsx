@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { MobileActionBar } from "@/components/Header/MobileActionBar";
@@ -66,6 +67,10 @@ export const metadata: Metadata = {
   twitter: fallbackMeta.twitter,
 };
 
+// Google Tag Manager container. Tags, Google Analytics and conversion tracking
+// are set up in the GTM dashboard, not in code.
+const GTM_ID = "GTM-TBR7LSH5";
+
 export const viewport: Viewport = {
   themeColor: "#0E1013",
 };
@@ -91,12 +96,27 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="flex min-h-screen flex-col bg-ground font-sans text-ink antialiased">
+        {/* Google Tag Manager (noscript), for visitors without JavaScript. */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <Header />
         {children}
         <Footer />
         <MobileActionBar />
         <RevealObserver />
         <ParallaxObserver />
+        {/* Google Tag Manager. Loads after the page is interactive so it does
+            not hold up first paint; the gtm.js event fires GTM's page-view
+            triggers. */}
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}
+        </Script>
       </body>
     </html>
   );
