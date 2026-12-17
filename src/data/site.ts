@@ -42,10 +42,9 @@ export const business = {
 
 /**
  * The site's public address, used for absolute URLs in the sitemap,
- * robots.txt, structured data and share images. Change this one line when the
- * custom domain is connected.
+ * robots.txt, canonical links, structured data and share images.
  */
-export const siteUrl = "https://rb-construction-main.pages.dev";
+export const siteUrl = "https://call1stop.com";
 
 /** Open Graph fields every page shares; pages with their own image spread these in. */
 export const baseOpenGraph = {
